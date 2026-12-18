@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>翻字成詞｜消失的文字山</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #B9D3E6;
+  --paper: #F6EBDD;
+  --cream: #F1E2A8;
+  --sage: #A9BFA3;
+  --rock: #B59C7E;
+  --mauve: #B9AFC6;
+  --mustard: #D9A521;
+  --ink: #34363A;
+  --wine: #46637C;
+  --green: #4E6B4B;
+  --orange: #8A5A44;
+  --red: #cc4935;
+  --kai: 'LXGW WenKai TC','TW-Kai','BiauKai','DFKai-SB','標楷體','Kaiti TC','STKaiti','AR PL UKai TW',serif;
+  --sans: 'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei','微軟正黑體','PingFang TC','Heiti TC',sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--sans);
+  color: #233e41;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+body { padding: 8px; }
+
+.ztk-root {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: #e7eee3;
+  padding: clamp(8px, 1.4vw, 16px);
+  border-radius: 24px;
+  color: #233e41;
+}
+.ztk-root button, .ztk-root select, .ztk-root input {
+  font-family: var(--sans);
+  font-size: 17px;
+}
+.ztk-root select, .ztk-root input[type=number], .ztk-root input[type=text] {
+  height: 38px;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #a6bcac;
+  border-radius: 8px;
+}
+.ztk-root p { margin: 6px 0; }
+.ztk-kai { font-family: var(--kai); }
+.ztk-panel {
+  background: #f9f3e5;
+  border-radius: 20px;
+  padding: 14px;
+  color: var(--ink);
+}
+.aim-note {
+  color: #37695d;
+  letter-spacing: 1px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+.row-end { align-items: flex-end; }
+.ztk-lab {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--ink);
+  opacity: .85;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.ztk-field {
+  display: flex;
+  flex-direction: column;
+  margin-right: 10px;
+  max-width: 100%;
+}
+.ztk-btn, .ztk-plain {
+  min-height: 43px;
+  padding: 6px 16px;
+  border-radius: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background .15s, transform .1s;
+  max-width: 100%;
+}
+.ztk-btn {
+  background: #205d54;
+  color: #fffdf3;
+}
+.ztk-btn:hover:not(:disabled) { background: #153f39; }
+.ztk-plain {
+  background: #FFFCF5;
+  color: #284e49;
+  border-color: #a6bcac;
+}
+.ztk-plain:hover:not(:disabled) { background: #f2f7f0; }
+.ztk-btn:disabled, .ztk-plain:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.ztk-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  margin-right: 12px;
+  font-size: 16px;
+}
+.ztk-toggle-label input { width: 18px; height: 18px; accent-color: #205d54; cursor: pointer; }
+
+/* Setup & Avatar */
+.ztk-me {
+  border: 3px solid #a7bcac;
+  border-radius: 16px;
+  background: #FFFCF5;
+  padding: 8px 12px;
+  min-width: 220px;
+}
+.ztk-me-top { display: flex; gap: 10px; align-items: center; }
+.ztk-me b { font-size: 20px; color: var(--ink); }
+.ztk-say {
+  margin-top: 6px;
+  background: #f9e9bd;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.ztk-setup {
+  border: 2px dashed var(--wine);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  max-width: 660px;
+  background: #FFFCF5;
+}
+.ztk-pick {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 6px;
+  background: var(--paper);
+  display: inline-block;
+}
+.helmet-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.helmet-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid #a6bcac;
+  background: #fff;
+  cursor: pointer;
+  font-size: 15px;
+}
+.helmet-btn.active {
+  background: #205d54;
+  color: #fff;
+  border-color: #205d54;
+}
+
+/* Rules & Banner */
+.ztk-rules { max-width: 40em; margin: 8px 0; }
+.ztk-rules summary { cursor: pointer; font-weight: bold; color: var(--wine); }
+.ztk-rules ul { margin: 6px 0; padding-left: 22px; }
+.ztk-warn {
+  border: 2px solid var(--orange);
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: #fffdf8;
+  color: var(--ink);
+  margin: 10px 0;
+  font-size: 15px;
+}
+.ztk-ok-banner {
+  border: 2px solid #a6bcac;
+  border-radius: 14px;
+  padding: 8px 14px;
+  background: #f0f7f1;
+  color: #234947;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+/* Game Playfield */
+.aim-gridplay {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.aim-gridplay > div { min-width: 0; }
+.ztk-hud {
+  font-size: 18px;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 4px;
+  margin: 4px 0 8px;
+  border-bottom: 1px solid #b4cbb7;
+  padding-bottom: 6px;
+}
+.ztk-tag { font-size: 15px; color: var(--ink); opacity: .75; margin: 2px 0; }
+.ztk-clue {
+  font-family: var(--kai);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff3cb;
+  border-radius: 8px 16px 16px 8px;
+  padding: 12px 16px;
+  margin: 6px 0 10px;
+  border-left: 6px solid var(--mustard);
+}
+.ztk-ex {
+  font-family: var(--kai);
+  font-size: clamp(19px, 2.5vw, 24px);
+  line-height: 1.6;
+  color: var(--ink);
+  background: #FFFCF5;
+  border-left: 6px solid var(--green);
+  padding: 8px 14px;
+  margin: 8px 0;
+  border-radius: 6px 12px 12px 6px;
+}
+.ztk-note { color: var(--ink); font-size: 14px; line-height: 1.6; opacity: .75; }
+.ztk-q { display: flex; gap: 10px; margin: 10px 0; }
+.ztk-tile {
+  width: 72px; height: 72px;
+  background: var(--wine); color: var(--paper);
+  font-family: var(--kai); font-size: 46px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+}
+.ztk-blank { background: transparent; color: var(--wine); border: 3px dashed var(--wine); }
+.ztk-ok { background: var(--green); }
+.ztk-bad { background: var(--orange); animation: am-shake .4s ease-out; }
+.ztk-flip { animation: ztk-flip .45s ease-out both; }
+.ztk-flip:nth-child(2) { animation-delay: .1s; }
+@keyframes ztk-flip { from { transform: perspective(400px) rotateY(90deg); } to { transform: none; } }
+@keyframes am-shake { 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+
+.ztk-clock { font-size: 18px; font-weight: bold; color: var(--green); margin: 4px 0; }
+.ztk-timer { width: min(96%, 430px); height: 10px; background: #ddd6cc; border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
+.ztk-timer > div { height: 100%; background: var(--green); animation: ztk-count linear forwards; }
+@keyframes ztk-count { from { width: 100%; } 80% { background: var(--green); } to { width: 0%; background: var(--orange); } }
+
+.ztk-opt {
+  font-family: var(--kai) !important;
+  font-size: clamp(27px, 5vw, 40px) !important;
+  width: clamp(50px, 11vw, 72px);
+  height: clamp(54px, 11vw, 74px);
+  background: #FFFCF5;
+  color: var(--ink);
+  border: 2px solid #9eb6a9;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #aec5b3;
+  cursor: pointer;
+  transition: transform .1s, background .1s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ztk-opt:hover:not(:disabled) { transform: translateY(-2px); border-color: #277261; background: #ffe79b; }
+.ztk-opt:disabled { opacity: .35; cursor: not-allowed; }
+.ztk-hintmsg { font-size: 20px; color: var(--wine); padding: 4px 8px; font-weight: bold; }
+
+/* Cliff */
+.aim-route { width: 100%; text-align: center; }
+.ztk-cliff {
+  position: relative;
+  width: 150px; height: 420px;
+  margin: 0 auto;
+  border: 1px solid #a7bcac;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ztk-cliff .me { position: absolute; transition: bottom .5s ease-out, left .5s ease-out; }
+.ztk-cliffcap { text-align: center; font-size: 18px; font-weight: bold; color: var(--ink); margin-top: 6px; }
+.ztk-raise { animation: ztk-raise .8s ease-out; }
+@keyframes ztk-raise { from { transform: translateY(20px); } to { transform: none; } }
+.ztk-spark { animation: ztk-spark 1.2s ease-in-out 2; }
+@keyframes ztk-spark { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+.ztk-hop { animation: ztk-hop .5s ease-out; }
+@keyframes ztk-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-12px) rotate(-6deg); } }
+.ztk-slip { animation: ztk-slip .6s ease-out; }
+@keyframes ztk-slip { 0%, 100% { transform: none; } 30% { transform: translate(-5px,8px) rotate(10deg); } 60% { transform: translate(3px,2px); } }
+.ztk-pop { display: inline-block; animation: ztk-pop .4s ease-out; }
+@keyframes ztk-pop { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* Summary & Chart & Badges */
+.ztk-end {
+  padding: 14px 18px; margin: 6px 0; color: var(--paper);
+  display: flex; align-items: center; gap: 14px; border-radius: 16px;
+}
+.ztk-win { background: var(--green); }
+.ztk-lose { background: var(--wine); }
+.ztk-end h2 { margin: 0 0 4px; font-size: 26px; color: var(--paper); }
+.ztk-stats { display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+.ztk-stat { border: 2px solid #a7bcac; border-radius: 14px; background: #fff; padding: 8px 14px; min-width: 90px; flex: 1 0 auto; }
+.ztk-stat b { display: block; font-size: 24px; color: var(--ink); }
+.ztk-stat span { color: var(--ink); font-size: 15px; }
+.ztk-badge {
+  display: inline-flex; flex-direction: column; align-items: center;
+  width: 124px; margin: 4px 6px 4px 0; padding: 8px 6px;
+  background: #fff; border: 2px solid #a7bcac; border-radius: 14px;
+  vertical-align: top;
+}
+.ztk-badge.off { border: 2px dashed var(--mauve); background: var(--paper); }
+.ztk-badge.off svg { filter: grayscale(1); opacity: .4; }
+.ztk-badge b { font-size: 16px; color: var(--ink); margin-top: 4px; }
+.ztk-badge span { font-size: 13px; line-height: 1.4; text-align: center; color: var(--ink); }
+.ztk-chart {
+  display: flex; align-items: flex-end; gap: 4px; height: 156px;
+  border-bottom: 2px solid var(--ink); padding-top: 20px; margin-top: 6px; overflow-x: auto;
+}
+.ztk-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 28px; height: 100%; font-size: 13px; color: var(--ink); }
+.ztk-bar { width: 16px; background: var(--green); border-radius: 4px 4px 0 0; transform-origin: bottom; animation: ztk-grow .6s ease-out both; }
+.ztk-bar.zero { background: #cfc8bd; height: 3px !important; }
+@keyframes ztk-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.aim-report { padding: 14px; border-radius: 18px; background: #e4efe5; margin: 12px 0; }
+.aim-report h3 { margin-top: 0; }
+.aim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 9px; }
+.aim-grid > div { border-radius: 12px; background: #fffdf8; padding: 10px; color: #234947; }
+
+/* Story Scene & Motion */
+.aim-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  cursor: pointer;
+}
+.aim-stage.no-click { cursor: default; }
+.am-scene {
+  border-radius: 22px 22px 0 0;
+  background: #fff3db;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+}
+.am-scene svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.am-scene g { transform-box: fill-box; transform-origin: center; }
+.am-scene .am-near, .am-scene .am-spin, .am-scene .am-far { transform: none !important; animation: none !important; }
+.am-scene .am-spin .am-hand { animation: none !important; transform: rotate(-95deg); transform-origin: top left; }
+.am-scene .am-spin .am-breathe { animation: none !important; }
+.am-scene .am-spin .am-fly { animation: aimDrift 6s ease-in-out infinite alternate; }
+@keyframes aimDrift { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.am-scene .am-cloud { animation: am-wind 20s ease-in-out infinite alternate; }
+.am-scene .am-leaf, .am-scene .am-flag { animation: am-rock 4s ease-in-out infinite alternate; transform-origin: bottom center; }
+.am-scene .am-flag { transform-origin: left; }
+.am-scene .am-dust { animation: am-float 3s infinite; }
+.am-scene .am-glow { animation: am-beat 1.8s infinite alternate; }
+.am-scene .am-blink { animation: am-blink 4s infinite; }
+.am-scene .am-breathe { animation: am-breath 2.3s infinite alternate; transform-origin: bottom; }
+.am-scene .am-bob, .am-scene .am-paw { animation: am-bob 2s ease-in-out infinite alternate; }
+.am-scene .wave .am-hand, .am-scene .oops .am-hand { animation: am-hi .65s infinite alternate; transform-origin: top left; }
+.am-scene .oops .am-arm { transform: rotate(105deg); transform-origin: top right; }
+.am-scene .think .am-hand { transform: rotate(141deg); transform-origin: top left; }
+.am-scene .walk .am-leg0, .am-scene .walk .am-leg1 { animation: am-step .48s infinite alternate; transform-origin: top; }
+.am-scene .walk .am-leg1 { animation-delay: -.48s; }
+.am-scene .am-ball { animation: am-ball .95s ease-in infinite alternate; }
+.am-scene .am-page { animation: am-turn 2.4s ease-in-out infinite; transform-origin: left; }
+.am-scene .am-fly { animation: am-fly 6s infinite; }
+
+@keyframes am-blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.06); } }
+@keyframes am-rock { from { transform: skewX(-3deg); } to { transform: skewX(3deg); } }
+@keyframes am-wind { to { transform: translateX(-80px); } }
+@keyframes am-float { 0%, 100% { transform: translateY(20px); opacity: 0; } 46% { opacity: 1; } 96% { transform: translateY(-54px); } }
+@keyframes am-breath { to { transform: scaleY(1.025); } }
+@keyframes am-beat { to { transform: scale(1.035); opacity: .92; } }
+@keyframes am-bob { to { transform: translateY(-13px); } }
+@keyframes am-hi { from { transform: rotate(-87deg); } to { transform: rotate(-133deg); } }
+@keyframes am-step { from { transform: rotate(21deg); } to { transform: rotate(-21deg); } }
+@keyframes am-ball { from { transform: translateY(-55px); } to { transform: translateY(105px) rotate(190deg); } }
+@keyframes am-turn { 0%, 12% { transform: perspective(600px) rotateY(0); } 83%, 100% { transform: perspective(600px) rotateY(-180deg); } }
+@keyframes am-fly { 0% { transform: translate(-27px,16px); opacity: 0; } 38%, 72% { opacity: 1; } 100% { transform: translate(32px,-16px) rotate(9deg); opacity: 0; } }
+
+.am-caption {
+  background: #fffaf0;
+  color: #213c42;
+  border-radius: 0 0 20px 20px;
+  padding: 13px 22px 17px;
+  line-height: 1.6;
+  font-size: clamp(18px, 2.3vw, 25px);
+  font-weight: 600;
+  min-height: calc(58px + 3.2em);
+}
+.am-caption small { display: block; font-size: 14px; letter-spacing: 2px; color: #326658; margin-bottom: 5px; }
+.am-caption h2 { color: #244b48; font-size: clamp(23px, 3vw, 34px); margin: 0 0 4px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .aim-stage:hover .am-scene *, .am-scene:hover * { animation-play-state: paused !important; }
+}
+.aim-still *:not(.ztk-timer > div) { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .am-scene * { animation: none !important; } }
+
+.footer-credit {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #c9d8c5;
+  font-size: 13px;
+  color: #4b6661;
+  line-height: 1.6;
+}
+.footer-credit a { color: #205d54; }
+
+@media (max-width: 720px) {
+  .aim-gridplay { grid-template-columns: 1fr; }
+  .aim-route .ztk-cliff { zoom: .5; }
+  .ztk-me { width: 100%; }
+  .ztk-say { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="ztk-root" id="appRoot">
+  <div class="aim-note">翻字成詞　／　消失的文字山</div>
+  <div class="ztk-panel" id="mainPanel"></div>
+  <div class="footer-credit">
+    資料來源：中研院語言學研究所大腦與語言實驗室〈<a href="https://ball.ling.sinica.edu.tw/brain/edu/radical.html" target="_blank" rel="noopener">國小生字表字詞資料庫</a>〉、教育部《<a href="https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html" target="_blank" rel="noopener">重編國語辭典修訂本</a>》（CC BY-ND 3.0 TW）。
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ==================== 1. 常數與內建題庫 ====================
+  const MAX_ROUNDS = 20;
+  const TIME_LIMIT = 15;
+  const MAX_TIME = 30;
+  const LIVES = 3;
+  const HINTS = 2;
+  const SPARE = 10;
+  const MASTERED_BOX = 3;
+  const DEFAULT_UNIT = '五上 第3課';
+  const DEFAULT_NAME = '小登山家';
+
+  const COLORS = {
+    SKY: '#B9D3E6', PAPER: '#F6EBDD', CREAM: '#F1E2A8', SAGE: '#A9BFA3',
+    ROCK: '#B59C7E', MAUVE: '#B9AFC6', MUSTARD: '#D9A521', INK: '#34363A',
+    WINE: '#46637C', GREEN: '#4E6B4B', ORANGE: '#8A5A44', RED: '#cc4935'
+  };
+
+  const GRADE_NAMES = {
+    0: '自編 16 題', 1: '一年級', 2: '二年級', 3: '三年級',
+    4: '四年級', 5: '五年級', 6: '六年級', all: '全部年級'
+  };
+
+  const BADGES = {
+    '🏔️ 登頂': '爬到山頂',
+    '🛡️ 滿血': '贏了而且一顆 ❤️ 都沒少',
+    '🔥 連對 5': '連續答對 5 題',
+    '⚡ 速度王': '答對至少 3 題，而且每題都在 5 秒內',
+    '🧠 不靠提示': '贏了而且沒用任何提示'
+  };
+
+  const BUILTIN = [
+    ['海', '洋', '右', '地球上大片的鹹水。', '飯鞋筆椅'],
+    ['書', '包', '右', '用來裝課本和文具，可以揹在身上。', '浪魚裙葉'],
+    ['雨', '衣', '右', '下雨時穿在身上，讓身體不容易淋濕。', '球魚米羊'],
+    ['太', '陽', '右', '白天照亮地球的星球。', '帽魚樹碗'],
+    ['鉛', '筆', '右', '用來寫字或畫圖，寫錯能用橡皮擦擦掉。', '鞋花傘飯'],
+    ['月', '亮', '右', '晚上抬頭常能看見，形狀看起來會變。', '褲碗鴨鞋'],
+    ['公', '園', '右', '有時有遊樂設施，大家可以去那裡散步。', '帽碗梨燈'],
+    ['校', '學', '左', '每天上課、下課，與老師和同伴相處的地方。', '裙船瓜帽'],
+    ['果', '水', '左', '蘋果、香蕉、橘子都是這一類食物。', '襪門拳裙'],
+    ['鳥', '小', '左', '體型不大的鳥。', '碗筆窗鞋'],
+    ['花', '鮮', '左', '剛採下來、花瓣還帶著露水的花。', '褲椅輪飯'],
+    ['車', '火', '左', '在鐵軌上行駛，可以載乘客。', '裙碗茄襪'],
+    ['光', '日', '左', '太陽照到地面時的光。', '襪椅碗苗'],
+    ['球', '籃', '左', '兩隊運球、傳球，把球投進高處的圓框得分。', '襪窗鍋褲'],
+    ['門', '大', '左', '建築物或院子的主要出入口。', '襪梨球羊'],
+    ['船', '小', '左', '在水上行駛、體型不大的船。', '鞋鍋葉褲']
+  ].map(([base, target, side, clue, distractors]) => ({
+    base, target, side, clue, distractors, grade: 0, clue_type: '自編', example: '', zhuyin: ''
+  }));
+
+  let CARDS = [...BUILTIN];
+  let UNITS = [];
+  let DATA_STATUS = 'loading'; // 'loading' | 'loaded' | 'fallback'
+  let DATA_MSG = '正在載入正式題庫…';
+
+  // ==================== 2. 安全儲存（相容 Google Sites 沙盒） ====================
+  const memStore = {};
+  function safeGet(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem('ztk_' + key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return key in memStore ? memStore[key] : fallback;
+    }
+  }
+  function safeSet(key, val) {
+    memStore[key] = val;
+    try { window.localStorage.setItem('ztk_' + key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  // ==================== 3. CSV 解析與自動載入 ====================
+  function parseCSV(text) {
+    text = text.replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [], cur = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = false;
+        } else cur += ch;
+      } else {
+        if (ch === '"') inQuotes = true;
+        else if (ch === ',') { row.push(cur); cur = ''; }
+        else if (ch === '\r') {
+          if (text[i + 1] === '\n') i++;
+          row.push(cur); rows.push(row); row = []; cur = '';
+        } else if (ch === '\n') {
+          row.push(cur); rows.push(row); row = []; cur = '';
+        } else cur += ch;
+      }
+    }
+    if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+    if (!rows.length) return [];
+    const header = rows[0].map(h => h.trim());
+    return rows.slice(1).filter(r => r.some(c => c.trim() !== '')).map(r => {
+      const obj = {};
+      header.forEach((h, idx) => obj[h] = (r[idx] || '').trim());
+      return obj;
+    });
+  }
+
+  function applyWordsCSV(text) {
+    const parsed = parseCSV(text);
+    const loaded = [];
+    for (const r of parsed) {
+      if (!r.base || !r.target || !r.distractors) continue;
+      loaded.push({
+        base: r.base,
+        target: r.target,
+        side: r.side || '右',
+        clue: r.definition || ('🔊 ' + (r.zhuyin || '')),
+        distractors: r.distractors,
+        grade: parseInt(r.grade, 10) || 1,
+        clue_type: r.definition ? '辭典釋義' : '注音',
+        example: r.example || '',
+        zhuyin: r.zhuyin || ''
+      });
+    }
+    if (loaded.length) {
+      CARDS = [...BUILTIN, ...loaded];
+      DATA_STATUS = 'loaded';
+      DATA_MSG = `已載入 ${loaded.length.toLocaleString()} 張正式題卡，另有 ${BUILTIN.length} 題自編題。`;
+    }
+    return loaded.length;
+  }
+
+  function applyUnitsCSV(text) {
+    const parsed = parseCSV(text);
+    UNITS = parsed.filter(r => r.unit && r.chars).map(r => [r.unit, r.chars]);
+    return UNITS.length;
+  }
+
+  async function autoLoadData() {
+    try {
+      const [wRes, uRes] = await Promise.all([
+        fetch('./words_v2.csv', { cache: 'no-cache' }),
+        fetch('./units_kangxuan.csv', { cache: 'no-cache' })
+      ]);
+      if (!wRes.ok) throw new Error('找不到 words_v2.csv');
+      const wText = await wRes.text();
+      const count = applyWordsCSV(wText);
+      if (!count) throw new Error('words_v2.csv 內容為空');
+      if (uRes.ok) applyUnitsCSV(await uRes.text());
+    } catch (err) {
+      DATA_STATUS = 'fallback';
+      DATA_MSG = '目前使用自編 16 題（將 words_v2.csv 與 units_kangxuan.csv 放在同一資料夾並透過網頁開啟，或點擊下方按鈕手動載入，即可解鎖一至六年級與康軒單元）。';
+    }
+    if (nav.screen === 'home') renderHome();
+    else if (nav.screen === 'setup') renderSetup();
+  }
+
+  // ==================== 4. 工具與音效 ====================
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+  function makeWord(base, selected, side) {
+    return side === '左' ? selected + base : base + selected;
+  }
+  function wordOf(c) { return makeWord(c.base, c.target, c.side); }
+  function cardKey(c) { return wordOf(c) + c.side; }
+  function distinctWords(cards) { return new Set(cards.map(wordOf)).size; }
+  function timeLimit(card) {
+    return Math.min(MAX_TIME, Math.max(TIME_LIMIT, 8 + Math.floor(card.clue.length / 4) + 5));
+  }
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function sample(arr, n) { return shuffle(arr).slice(0, n); }
+  function pickCards(cards, grade) {
+    if (grade === 'any') return [...cards];
+    if (grade === 'all') return cards.filter(c => c.grade > 0);
+    return cards.filter(c => c.grade === grade);
+  }
+  function unitCards(cards, chars) {
+    return cards.filter(c => c.grade > 0 && chars.includes(c.target));
+  }
+  function lessonPool(cards, taught) {
+    const pool = unitCards(cards, taught);
+    const rich = pool.filter(c => c.clue_type === '辭典釋義');
+    return distinctWords(rich) >= MAX_ROUNDS ? rich : pool;
+  }
+
+  // Web Audio API 合成音效
+  let audioCtx = null;
+  const SOUND_NOTES = {
+    '答對': { notes: [523, 659, 784], dur: 0.12 },
+    '待練習': { notes: [196, 165], dur: 0.18 },
+    '跳過': { notes: [330], dur: 0.10 },
+    '過關': { notes: [523, 659, 784, 1047], dur: 0.15 },
+    '全破': { notes: [523, 659, 784, 1047, 784, 1047], dur: 0.15 }
+  };
+  function playSound(name) {
+    if (!prefs.sound || !SOUND_NOTES[name]) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const { notes, dur } = SOUND_NOTES[name];
+      const now = audioCtx.currentTime;
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const start = now + idx * dur;
+        gain.gain.setValueAtTime(0.22, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.01);
+      });
+    } catch (_) {}
+  }
+
+  // ==================== 5. 遊戲核心邏輯 ====================
+  function scoreAnswer(correct, combo, seconds, hinted = false, limit = TIME_LIMIT) {
+    if (!correct) return 0;
+    if (hinted) return 5;
+    const speed = (seconds == null || seconds > limit) ? 0 : Math.round(5 * (1 - seconds / limit));
+    return 10 + speed + Math.min(10, 2 * (combo - 1));
+  }
+
+  function climbHeight(game) {
+    return game.records.filter(r => r.結果 === '答對').length;
+  }
+
+  class WordGame {
+    constructor({ rounds, grade = 0, cards = null, priority = [], lives = LIVES, hints = HINTS, summit = true }) {
+      const pool = pickCards(cards || CARDS, grade);
+      const limit = Math.min(MAX_ROUNDS, pool.length);
+      if (!Number.isInteger(rounds) || rounds < 1 || rounds > limit) {
+        throw new Error(limit ? `請輸入 1 到 ${limit} 的整數。` : '這個範圍沒有題目。');
+      }
+      const keys = new Set(pool.map(cardKey));
+      const first = priority.filter(c => keys.has(cardKey(c))).slice(0, Math.floor((rounds + 1) / 2));
+      const rest = shuffle(pool).sort((a, b) => (a.clue_type === '注音' ? 1 : 0) - (b.clue_type === '注音' ? 1 : 0));
+      const chosen = [], used = new Set();
+      const targetLen = rounds + (summit ? SPARE : 0);
+      for (const card of [...first, ...rest]) {
+        const w = wordOf(card);
+        if (!used.has(w)) {
+          used.add(w);
+          chosen.push(card);
+          if (chosen.length === targetLen) break;
+        }
+      }
+      if (chosen.length < rounds) throw new Error(`這個範圍只有 ${chosen.length} 個不同的詞。`);
+      const shuffled = shuffle(chosen);
+      this.questions = shuffled.map(c => [c, shuffle([c.target, ...Array.from(c.distractors)])]);
+      this.records = [];
+      this.combo = 0;
+      this.goal = rounds;
+      this.summit = summit;
+      this.lives = lives;
+      this.hints_left = hints;
+      this.hint_used = [];
+    }
+    get lost() { return this.lives !== null && this.lives <= 0; }
+    get won() {
+      if (this.summit) return climbHeight(this) >= this.goal && !this.lost;
+      return this.records.length === this.questions.length && !this.lost;
+    }
+    get done() { return this.won || this.lost || this.records.length === this.questions.length; }
+    current() {
+      if (this.done) throw new Error('本局已結束。');
+      return this.questions[this.records.length];
+    }
+    hintOptions() {
+      if (this.hints_left <= 0 || this.done) return [];
+      const [card] = this.current();
+      const opts = [];
+      if (card.clue_type === '辭典釋義' && card.zhuyin && !this.hint_used.includes('注音')) opts.push('注音');
+      if (!this.hint_used.includes('刪兩張')) opts.push('刪兩張');
+      return opts;
+    }
+    useHint(kind) {
+      if (!this.hintOptions().includes(kind)) throw new Error('這個提示現在不能用。');
+      const [card, options] = this.current();
+      this.hints_left -= 1;
+      this.hint_used.push(kind);
+      if (kind === '注音') return card.zhuyin;
+      return sample(options.filter(c => c !== card.target), 2);
+    }
+    answer(selection, seconds = null) {
+      const [card, options] = this.current();
+      if (selection !== null && !options.includes(selection)) throw new Error('請選本輪的候選字牌。');
+      const limit = timeLimit(card);
+      const timeout = seconds !== null && seconds > limit;
+      const result = timeout ? '待練習' : (selection === null ? '跳過' : (selection === card.target ? '答對' : '待練習'));
+      this.combo = result === '答對' ? this.combo + 1 : 0;
+      if (result === '待練習' && this.lives !== null) this.lives -= 1;
+      const rec = {
+        題目字: card.base,
+        結果: result,
+        作答: timeout ? '（時間到）' : (selection === null ? '（跳過）' : makeWord(card.base, selection, card.side)),
+        參考答案: wordOf(card),
+        得分: scoreAnswer(result === '答對', this.combo, seconds, this.hint_used.length > 0, limit),
+        連對: this.combo,
+        秒數: seconds,
+        card,
+        提示: [...this.hint_used]
+      };
+      this.hint_used = [];
+      this.records.push(rec);
+      return rec;
+    }
+    stats() {
+      const s = { '答對': 0, '待練習': 0, '跳過': 0 };
+      this.records.forEach(r => { if (r.結果 in s) s[r.結果]++; });
+      return s;
+    }
+    get score() { return this.records.reduce((acc, r) => acc + r.得分, 0); }
+    get bestCombo() { return this.records.reduce((m, r) => Math.max(m, r.連對), 0); }
+  }
+
+  class ReviewBook {
+    constructor() {
+      this.items = safeGet('review', {});
+    }
+    save() { safeSet('review', this.items); }
+    update(game) {
+      for (const r of game.records) {
+        const key = cardKey(r.card);
+        if (r.結果 === '答對') {
+          if (this.items[key]) {
+            this.items[key].box += 1;
+            if (this.items[key].box >= MASTERED_BOX) delete this.items[key];
+          }
+        } else if (r.結果 === '待練習') {
+          this.items[key] = { ...r.card, box: 1 };
+        } else if (!this.items[key]) {
+          this.items[key] = { ...r.card, box: 1 };
+        }
+      }
+      this.save();
+    }
+    cards() {
+      return Object.values(this.items).sort((a, b) => a.box - b.box);
+    }
+    box(card) {
+      return this.items[cardKey(card)] ? this.items[cardKey(card)].box : 0;
+    }
+    get size() { return Object.keys(this.items).length; }
+  }
+
+  class Campaign {
+    constructor(review) {
+      this.PER_LEVEL = 5;
+      this.levels = [1,2,3,4,5,6].filter(g => pickCards(CARDS, g).length >= this.PER_LEVEL);
+      if (!this.levels.length) throw new Error('闖關需要正式資料集題庫。');
+      this.review = review;
+      this.index = 0;
+      this.total = 0;
+      this.cleared = false;
+    }
+    get level() { return this.levels[this.index]; }
+    newGame() {
+      return new WordGame({
+        rounds: this.PER_LEVEL,
+        grade: this.level,
+        priority: this.review ? this.review.cards() : [],
+        lives: LIVES,
+        summit: true
+      });
+    }
+    finish(game) {
+      this.total += game.score;
+      if (game.lost) return '失敗';
+      if (!game.won) return '再挑戰';
+      if (this.index === this.levels.length - 1) {
+        this.cleared = true;
+        return '全破';
+      }
+      this.index += 1;
+      return '過關';
+    }
+  }
+
+  function earnedBadges(game) {
+    const rights = game.records.filter(r => r.結果 === '答對');
+    const got = [];
+    if (game.won) got.push('🏔️ 登頂');
+    if (game.won && game.lives === LIVES) got.push('🛡️ 滿血');
+    if (game.bestCombo >= 5) got.push('🔥 連對 5');
+    if (rights.length >= 3 && rights.every(r => r.秒數 !== null && r.秒數 <= 5)) got.push('⚡ 速度王');
+    if (game.won && !game.records.some(r => r.提示.length > 0)) got.push('🧠 不靠提示');
+    return got;
+  }
+
+  function diagnosis(game) {
+    const out = { '待練習': [], '跳過': [], '使用提示': [], '思考較久': [], '獨立答對': [] };
+    for (const rec of game.records) {
+      const w = rec.參考答案;
+      if (rec.結果 !== '答對') out[rec.結果].push(w);
+      else if (!rec.提示.length) out['獨立答對'].push(w);
+      if (rec.提示.length) out['使用提示'].push(w);
+      if (rec.結果 === '答對' && rec.秒數 !== null && rec.秒數 >= 0.8 * timeLimit(rec.card)) out['思考較久'].push(w);
+    }
+    return out;
+  }
+
+  function updateBest(mode, score) {
+    const best = safeGet('best', {});
+    const old = best[mode] || 0;
+    if (score > old) {
+      best[mode] = score;
+      safeSet('best', best);
+    }
+    return [old, score > old];
+  }
+
+  function getHistory() { return safeGet('adventures', []); }
+  function rememberGame(game, mode) {
+    const rows = getHistory();
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const date = `${pad(now.getMonth()+1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    rows.push({
+      date, mode, score: game.score, goal: game.goal, height: climbHeight(game),
+      badges: earnedBadges(game), stats: game.stats(), diagnosis: diagnosis(game),
+      rounds: game.records.map(({ card, ...rest }) => rest)
+    });
+    safeSet('adventures', rows);
+  }
+
+  // ==================== 6. 角色、徽章與繪本 SVG ====================
+  const AVATAR = [
+    ".....KKKKKK.....", "...KKYYyyYYKK...", "..KYYYyyYYYYYK..", "..KYYYYLLYYYYK..",
+    ".KKKKKKKKKKKKKK.", "..KHHSSSSSSHHK..", "..KHSSSSSSSSHK..", "..KSSESSSSESSK..",
+    "..KSSESSSSESSK..", "..KSSSSSSSSSSK..", "..KSSSSSSSSSSK..", "..KKSSSSSSSSKK..",
+    "...KKKSSSSKKK...", ".KJRRJJJJJJJJJK.", "KJRJJRRJJjJJJJJK", "KJJRRJJRRjJJJJJK"
+  ];
+  const FACES = {
+    normal: { 10: "..KSSSSKKSSSSK.." },
+    happy: { 7: "..KSKSKSSKSKSK..", 8: "..KSSSSSSSSSSK..", 9: "..KPPSSSSSSPPK..", 10: "..KSSKWWWWKSSK..", 11: "..KKSSKKKKSSKK.." },
+    oops: { 6: "..KHSKSSSSKSHKB.", 7: "..KSSESSSSESSKB.", 10: "..KSSSKKKKSSSK.." }
+  };
+  const PIX = { K: COLORS.INK, L: '#FFFCF5', S: '#F2C9A0', H: '#5A4636', E: COLORS.INK, J: COLORS.GREEN, j: COLORS.SAGE, R: COLORS.ORANGE, W: '#FFFCF5', P: '#E89A8A', B: COLORS.SKY };
+  const HELMETS = { '芥末黃': [COLORS.MUSTARD, COLORS.CREAM], '天空藍': [COLORS.WINE, COLORS.SKY], '鼠尾草綠': [COLORS.GREEN, COLORS.SAGE] };
+
+  let PROFILE = safeGet('profile', { name: DEFAULT_NAME, helmet: '芥末黃', saved: false });
+  if (!HELMETS[PROFILE.helmet]) PROFILE.helmet = '芥末黃';
+
+  function avatarSvg(face = 'normal', px = 4, helmet = null) {
+    const rows = [...AVATAR];
+    Object.entries(FACES[face] || FACES.normal).forEach(([r, val]) => rows[Number(r)] = val);
+    const [hard, light] = HELMETS[helmet || PROFILE.helmet];
+    const colors = { ...PIX, Y: hard, y: light };
+    let rects = '';
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const ch = row[x];
+        if (ch !== '.') rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[ch]}"/>`;
+      }
+    });
+    return `<svg width="${16 * px}" height="${16 * px}" viewBox="0 0 16 16" shape-rendering="crispEdges" style="display:block">${rects}</svg>`;
+  }
+  function climber(size = 30, face = 'normal') {
+    return `<span style="display:inline-block;line-height:0">${avatarSvg(face, Math.max(2, Math.floor(size / 16)))}</span>`;
+  }
+  function sticker(inner) {
+    return `<svg width="56" height="56" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="${COLORS.PAPER}" stroke="${COLORS.INK}" stroke-width="3"/>${inner}</svg>`;
+  }
+  const BADGE_ART = {
+    '🏔️ 登頂': sticker(`<polygon points="10,46 28,16 46,46" fill="${COLORS.GREEN}"/><polygon points="30,30 40,46 20,46" fill="${COLORS.INK}"/><rect x="27" y="8" width="2.5" height="12" fill="${COLORS.INK}"/><polygon points="29.5,8 40,11 29.5,15" fill="${COLORS.RED}"/>`),
+    '🛡️ 滿血': sticker(`<path d="M30 10 L46 16 L44 34 Q40 46 30 50 Q20 46 16 34 L14 16Z" fill="${COLORS.WINE}"/><path d="M30 40 C20 32 20 24 26 24 Q29 24 30 28 Q31 24 34 24 C40 24 40 32 30 40Z" fill="${COLORS.PAPER}"/>`),
+    '🔥 連對 5': sticker(`<path d="M30 8 C38 20 46 26 42 40 Q38 50 30 50 Q20 50 18 40 C16 30 26 26 30 8Z" fill="${COLORS.ORANGE}"/><text x="30" y="45" text-anchor="middle" font-size="18" font-weight="bold" fill="${COLORS.PAPER}">5</text>`),
+    '⚡ 速度王': sticker(`<rect x="12" y="12" width="36" height="36" fill="${COLORS.INK}" transform="rotate(8 30 30)"/><polygon points="33,12 20,33 29,33 25,48 40,25 31,25" fill="${COLORS.CREAM}"/>`),
+    '🧠 不靠提示': sticker(`<circle cx="30" cy="26" r="12" fill="${COLORS.MAUVE}"/><rect x="25" y="37" width="10" height="7" fill="${COLORS.INK}"/><polyline points="22,26 28,32 39,19" fill="none" stroke="${COLORS.PAPER}" stroke-width="4"/>`)
+  };
+
+  function endArt(won) {
+    if (won) {
+      return `<svg width="90" height="70" viewBox="0 0 90 70"><polygon points="0,70 45,20 90,70" fill="${COLORS.CREAM}"/><rect x="60" y="4" width="3" height="26" fill="${COLORS.PAPER}"/><polygon points="63,4 80,9 63,15" fill="${COLORS.RED}"/></svg>` + climber(64, 'happy');
+    }
+    return `<svg width="60" height="70" viewBox="0 0 60 70"><polygon points="10,0 60,0 60,70 0,70" fill="${COLORS.INK}"/><circle cx="44" cy="14" r="7" fill="${COLORS.ORANGE}"/></svg><span class="ztk-slip" style="display:inline-block">${climber(64, 'oops')}</span>`;
+  }
+
+  const STORY = [
+    ["山腳","登山隊","翻字成詞","mount","wave"],
+    ["操場","小宇","我是小宇！一下課，我就跟同學衝到操場打籃球。","court","walk"],
+    ["教室","小宇","可是，一到造詞時間，我的腦袋就像一顆沒氣的球。","room","think"],
+    ["上課","老師","看這座山。你會用哪兩個字，形容眼前又高又陡的山壁？","class","think"],
+    ["想想看","小宇","這個字我明明看過……跟哪個字放在一起才合適呢？","room","think"],
+    ["微光","小宇","等等！課本裡有一點光，還在動！","book","oops"],
+    ["穿越","小宇","哇！我掉進書裡了！","tunnel","oops"],
+    ["山腳","小宇","好高的山！可是，路到哪裡去了？","alone","walk"],
+    ["初遇","字寶","終於有人來了！我是字寶，歡迎來到文字山。","mount","oops"],
+    ["風起","字寶","這裡的字原本兩個兩個住在一起。一陣大風，把它們全吹散了。","wind","oops"],
+    ["山路","字寶","你看，字找不到夥伴，山路上的岩點也跟著消失了。","wind","think"],
+    ["邀請","字寶","小宇，你願意幫我找回失散的詞語嗎？","mount","think"],
+    ["陪伴","字寶","我陪你！先讀線索，想想它在說什麼，再試著把兩個字念在一起。","mount","wave"],
+    ["方法","字寶","選一張牌，把空格補起來。每組對一個詞，就能往上爬一步。","mount","wave"],
+    ["裝備","字寶","愛心代表體力。卡住可以看提示，或先跳過，稍後再練。","mount","think"],
+    ["出發","小宇","我知道了，先讀線索，再找夥伴。換你來當登山隊長！","mount","wave"],
+    ["登頂","小宇","我做到了！原來，一個詞就能帶我往前一步。","peak","wave"],
+    ["重逢","字寶","這些都是你剛剛找回來的詞語。","peak","wave"],
+    ["守護者","文字山守護者","每個字都有自己的意思。字找到不同的夥伴，就可能有新的意思。","guard","wave"],
+    ["禮物","文字山守護者","收下這枚徽章吧。下次遇見陌生的字，記得先找線索。","medal","wave"],
+    ["回聲","老師","小宇……小宇？","book","oops"],
+    ["回來了","老師","再看看黑板上的山。你會怎麼形容這面山壁呢？","class","think"],
+    ["舉手","小宇","老師，我想到了！又高又陡的山壁，可以叫作「峭壁」！","class","wave"],
+    ["書角","小宇","咦？書角多了一枚登山徽章。字寶，你也跟著回來了嗎？","medal","wave"],
+    ["休息","小宇","我想在這裡歇一下，把剛剛沒想起來的詞記下來。","mount","think"],
+    ["再試","字寶","一起翻翻練習筆記吧。下一次，就從這些詞開始！","mount","wave"]
+  ];
+
+  const ART = {
+    defs: `<defs><linearGradient id="ZZdawn" x2="0" y2="100%"><stop stop-color="#8cc9db"/><stop offset="1" stop-color="#fff1bd"/></linearGradient><linearGradient id="ZZrock" x2="0" y2="100%"><stop stop-color="#958c87"/><stop offset="1" stop-color="#d6bc95"/></linearGradient><linearGradient id="ZZroom" x2="0" y2="100%"><stop stop-color="#f3d89f"/><stop offset="1" stop-color="#fff2d9"/></linearGradient><linearGradient id="ZZwind" x2="0" y2="100%"><stop stop-color="#3b6584"/><stop offset="1" stop-color="#a3dbce"/></linearGradient><radialGradient id="ZZlight"><stop stop-color="#fffde3"/><stop offset="1" stop-color="#ffe698" stop-opacity="0"/></radialGradient><filter id="ZZpaper"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/></filter></defs>`,
+    sky: `<rect x="0" y="0" width="960" height="400" fill="url(#ZZdawn)"/><circle cx="704" cy="98" r="157" fill="url(#ZZlight)"/><circle cx="704" cy="98" r="50" fill="#fff6cc"/><g class="am-cloud" opacity=".76"><g transform="translate(65 65) scale(1.4)"><path fill="#fff9e7" d="M0 25Q-10 0 24 4Q52 -44 84 2Q110 -9 121 14Q141 11 145 25Z"/></g><g transform="translate(711 138) scale(1.35)"><path fill="#fff9e7" d="M0 25Q-10 0 24 4Q52 -44 84 2Q110 -9 121 14Q141 11 145 25Z"/></g><g transform="translate(321 47) scale(0.65)"><path fill="#fff9e7" d="M0 25Q-10 0 24 4Q52 -44 84 2Q110 -9 121 14Q141 11 145 25Z"/></g></g><path fill="none" d="M765 48q10 0 15 8q8-10 16-9m-68 23q10 0 15 8q8-10 16-9" stroke="#293b44" stroke-width="3" stroke-linecap="round"/>`,
+    hills: `<path fill="#97b8b1" d="M-60 234L70 168L140 199L266 106L375 200L505 148L675 220L819 115L1000 227V420H-60Z"/><path fill="#6c9f8d" d="M-60 194L144 252L350 176L553 254L780 167L975 247V400H-60Z"/>`,
+    mountain: `<path fill="url(#ZZrock)" d="M152 410L341 213L390 192L473 60L519 48L545 70L647 198L702 224L817 420Z"/><path fill="#7f7d7d" d="M519 48L502 159L561 219L591 352L817 420L702 224L647 198L545 70Z"/><path fill="#cbb690" d="M341 213L390 192L473 60L519 48L442 172L438 243L340 328L152 410Z"/><path fill="#fff9e7" d="M415 151L473 60L519 48L545 70L600 139L539 116L524 127L478 104L460 133L449 123Z"/><path fill="none" d="M513 53v-44" stroke="#293b44" stroke-width="4" stroke-linecap="round"/><g class="am-flag"><path fill="#e96148" d="M515 10Q540 1 576 16L562 23L576 34Q540 19 515 28Z"/></g>`,
+    woods: `<path fill="#a5ba73" d="M-40 350Q123 286 440 350Q706 288 1000 320V470H-40Z"/><path fill="#e9c789" d="M190 400Q465 332 710 400Z"/><g transform="translate(32 401) scale(2.42)" class="am-leaf"><rect x="-3" y="-10" width="6" height="16" fill="#604e42"/><path fill="#326a60" d="M0 -90L-19 -48H-11L-25 -21H-16L-31 -4Q0 5 31 -4L16 -21H25L11 -48H19Z"/><path fill="#205954" d="M0 -90L0 -4L31 -4L16 -21H25L11 -48H19Z"/></g><g transform="translate(915 384) scale(1.86)" class="am-leaf"><rect x="-3" y="-10" width="6" height="16" fill="#604e42"/><path fill="#326a60" d="M0 -90L-19 -48H-11L-25 -21H-16L-31 -4Q0 5 31 -4L16 -21H25L11 -48H19Z"/><path fill="#205954" d="M0 -90L0 -4L31 -4L16 -21H25L11 -48H19Z"/></g>`,
+    court: `<rect x="0" y="159" width="960" height="170" fill="#e2a269"/><rect x="0" y="150" width="960" height="12" fill="#fff9e7"/><rect x="0" y="244" width="960" height="90" fill="#fff9e7"/><rect x="0" y="255" width="960" height="64" fill="#adc4af"/><rect x="0" y="320" width="960" height="80" fill="#d39362"/><path fill="none" d="M0 341H960M0 385H960" stroke="#fff9e7" stroke-width="4" stroke-linecap="round"/><rect x="741" y="64" width="10" height="275" fill="#293b44"/><rect x="655" y="39" width="168" height="101" fill="#fff9e7" rx="7"/><rect x="694" y="76" width="80" height="51" fill="#d36546"/><rect x="698" y="80" width="72" height="43" fill="#fff9e7"/><path fill="none" d="M654 126H753" stroke="#b04330" stroke-width="8" stroke-linecap="round"/><path fill="none" d="M664 131l12 52h54l12-52m-69 20h60m-48-20l8 50m24-50l-6 50" stroke="#fff9e7" stroke-width="3" stroke-linecap="round"/>`,
+    ball: `<g class="am-ball"><circle cx="514" cy="217" r="35" fill="#e66c34"/><path fill="none" d="M479 217h70m-35-35v70m-24-59q27 24 0 48m48-48q-27 24 0 48" stroke="#713e31" stroke-width="3" stroke-linecap="round"/></g>`,
+    room: `<rect x="0" y="0" width="960" height="400" fill="url(#ZZroom)"/><rect x="25" y="16" width="340" height="256" fill="#fff9e7"/><rect x="34" y="24" width="320" height="234" fill="#9ed3dd"/><g transform="translate(105 94)"><path fill="#fff9e7" d="M0 25Q-10 0 24 4Q52 -44 84 2Q110 -9 121 14Q141 11 145 25Z"/></g><rect x="180" y="20" width="9" height="245" fill="#fff9e7"/><rect x="26" y="136" width="340" height="7" fill="#fff9e7"/><g class="am-leaf"><path fill="#71ad99" d="M0 0H130L75 154L107 285L0 290Z"/><path fill="#559083" d="M0 0H67L47 167L65 291H0Z"/></g><rect x="399" y="26" width="530" height="236" fill="#ae774b" rx="8"/><rect x="409" y="36" width="510" height="215" fill="#2d6259" rx="6"/><path fill="none" d="M535 202l70-97 24 16 39-52 111 133m-203-63l24 4 9-9 15 10 38-37 29 16 9-12" stroke="#fff9e7" stroke-width="4" stroke-linecap="round"/><rect x="0" y="322" width="960" height="78" fill="#b47e58"/><path fill="#fffbdc" d="M80 0H228L740 399H433Z" opacity=".23"/>`,
+    desk: `<rect x="90" y="313" width="780" height="34" fill="#dfa56c" rx="9"/><rect x="106" y="340" width="750" height="60" fill="#a87046"/><path fill="none" d="M134 355H830" stroke="#c58c5f" stroke-width="4" stroke-linecap="round"/>`,
+    book: `<path fill="#29515c" d="M-156 -38Q-69 -57 0 -21Q66 -57 156 -38L184 22Q67 9 0 48Q-71 9 -184 22Z"/><path fill="#fff9e7" d="M-150 -52Q-75 -78 0 -35Q79 -75 150 -52L172 9Q73 -2 0 34Q-68 -2 -172 9Z"/><path fill="#efdfbd" d="M0 -35Q79 -75 150 -52L172 9Q73 -2 0 34Z"/><g class="am-page"><path fill="#fff9df" d="M0 -35Q79 -75 150 -52L172 9Q73 -2 0 34Z"/><path fill="none" d="M21 -32Q78 -52 129 -44M25 -17Q85 -38 135 -27M30 -2Q89 -23 141 -11" stroke="#dbbb88" stroke-width="4" stroke-linecap="round"/></g>`,
+    magic: `<g class="am-glow"><circle cx="482" cy="242" r="248" fill="url(#ZZlight)"/></g><g class="am-dust"><g transform="translate(177 112) scale(0.8)"><path fill="#fff6b3" d="M0 -15L4 -4L12 0L4 4L0 15L-4 4L-12 0L-4 -4Z"/></g></g><g class="am-dust" style="animation-delay:-.8s"><g transform="translate(565 260) scale(1.1)"><path fill="#fff6b3" d="M0 -15L4 -4L12 0L4 4L0 15L-4 4L-12 0L-4 -4Z"/></g></g><g class="am-dust" style="animation-delay:-1.6s"><g transform="translate(759 140) scale(0.9)"><path fill="#fff6b3" d="M0 -15L4 -4L12 0L4 4L0 15L-4 4L-12 0L-4 -4Z"/></g></g>`,
+    tunnel: `<rect x="0" y="0" width="960" height="400" fill="url(#ZZwind)"/><ellipse cx="480" cy="200" rx="56" ry="40" fill="none" stroke="#fff7d4" stroke-width="2" opacity=".32"/><ellipse cx="480" cy="200" rx="131" ry="79" fill="none" stroke="#fff7d4" stroke-width="4" opacity=".32"/><ellipse cx="480" cy="200" rx="206" ry="118" fill="none" stroke="#fff7d4" stroke-width="6" opacity=".32"/><ellipse cx="480" cy="200" rx="281" ry="157" fill="none" stroke="#fff7d4" stroke-width="8" opacity=".32"/><ellipse cx="480" cy="200" rx="356" ry="196" fill="none" stroke="#fff7d4" stroke-width="10" opacity=".32"/><circle cx="480" cy="200" r="210" fill="url(#ZZlight)"/>`,
+    pages: `<g transform="translate(140 110) rotate(-19)"><g class="am-fly"><rect x="-24" y="-30" width="48" height="60" fill="#fff9e7" rx="5"/><path fill="none" d="M-11 -10h22M-11 0h22M-11 10h14" stroke="#c79765" stroke-width="4" stroke-linecap="round"/></g></g><g transform="translate(473 122) rotate(16)"><g class="am-fly" style="animation-delay:-.9s"><rect x="-24" y="-30" width="48" height="60" fill="#fff9e7" rx="5"/><path fill="none" d="M-11 -10h22M-11 0h22M-11 10h14" stroke="#c79765" stroke-width="4" stroke-linecap="round"/></g></g><g transform="translate(760 155) rotate(-15)"><g class="am-fly" style="animation-delay:-1.5s"><rect x="-24" y="-30" width="48" height="60" fill="#fff9e7" rx="5"/><path fill="none" d="M-11 -10h22M-11 0h22M-11 10h14" stroke="#c79765" stroke-width="4" stroke-linecap="round"/></g></g>`,
+    smile: `<path fill="none" d="M-9 11Q0 23 9 11" stroke="#293b44" stroke-width="3" stroke-linecap="round"/>`,
+    oops: `<circle cx="0" cy="15" r="6" fill="#293b44"/>`,
+    think: `<path fill="none" d="M-7 16Q0 11 7 16" stroke="#293b44" stroke-width="3" stroke-linecap="round"/>`,
+    boy: `<rect x="-48" y="-112" width="90" height="81" fill="#356b59" rx="19"/><g transform="translate(-18 -48)"><g class="am-leg0"><rect x="-8" y="0" width="16" height="39" fill="#ffdbad" rx="7"/><rect x="-9" y="22" width="18" height="15" fill="#fff9e7"/><rect x="-14" y="33" width="31" height="15" fill="#31485a" rx="7"/></g></g><g transform="translate(18 -48)"><g class="am-leg1"><rect x="-8" y="0" width="16" height="39" fill="#ffdbad" rx="7"/><rect x="-9" y="22" width="18" height="15" fill="#fff9e7"/><rect x="-14" y="33" width="31" height="15" fill="#31485a" rx="7"/></g></g><rect x="-36" y="-64" width="72" height="30" fill="#355f85" rx="8"/><path fill="#f9bd4c" d="M-24 -123Q0 -130 24 -123L38 -60Q0 -53 -38 -60Z"/><path fill="none" d="M-23 -119L-28 -79M23 -119L28 -79" stroke="#417565" stroke-width="8" stroke-linecap="round"/><rect x="-12" y="-94" width="24" height="17" fill="#f3a13c" rx="4"/><g transform="translate(-33 -111)"><g class="am-arm"><path fill="none" d="M0 0L-11 34" stroke="#ffdbad" stroke-width="15" stroke-linecap="round"/><path fill="none" d="M0 0L-6 14" stroke="#f9bd4c" stroke-width="23" stroke-linecap="round"/><circle cx="-11" cy="36" r="10" fill="#ffdbad"/></g></g><g transform="translate(33 -111)"><g class="am-hand"><path fill="none" d="M0 0L14 34" stroke="#ffdbad" stroke-width="15" stroke-linecap="round"/><path fill="none" d="M0 0L6 14" stroke="#f9bd4c" stroke-width="23" stroke-linecap="round"/><circle cx="14" cy="35" r="10" fill="#ffdbad"/></g></g><g transform="translate(0 -161)"><circle cx="0" cy="-9" r="62" fill="#26323f"/><circle cx="-55" cy="9" r="12" fill="#ffdbad"/><circle cx="55" cy="9" r="12" fill="#ffdbad"/><rect x="-54" y="-43" width="108" height="87" fill="#ffdbad" rx="39"/><path fill="#26323f" d="M-58 -6Q-81 -45 -40 -58L-50 -69L-18 -65Q-2 -86 18 -74L8 -64Q71 -69 59 -3L42 -19L32 -10L21 -31L2 -16L6 -30Q-17 -12 -36 -9L-28 -26Z"/><g class="am-blink"><circle cx="-22" cy="1" r="5" fill="#293b44"/><circle cx="22" cy="1" r="5" fill="#293b44"/><circle cx="-21" cy="-1" r="1.6" fill="#fff9e7"/><circle cx="23" cy="-1" r="1.6" fill="#fff9e7"/></g><circle cx="-36" cy="12" r="7" fill="#f5a78a"/><circle cx="36" cy="12" r="7" fill="#f5a78a"/>MOUTH</g>`,
+    spirit: `<rect x="-57" y="-80" width="110" height="70" fill="#ae6a34" rx="18"/><circle cx="-23" cy="-8" r="14" fill="#fff9e7"/><circle cx="23" cy="-8" r="14" fill="#fff9e7"/><rect x="-50" y="-103" width="100" height="99" fill="#fefdf8" rx="46"/><g transform="translate(-49 -43)"><circle cx="0" cy="0" r="15" fill="#fff9e7"/></g><g transform="translate(49 -43)"><g class="am-paw"><circle cx="0" cy="0" r="15" fill="#fff9e7"/></g></g><g transform="translate(0 -53) scale(0.92)"><g class="am-blink"><circle cx="-22" cy="1" r="5" fill="#293b44"/><circle cx="22" cy="1" r="5" fill="#293b44"/><circle cx="-21" cy="-1" r="1.6" fill="#fff9e7"/><circle cx="23" cy="-1" r="1.6" fill="#fff9e7"/></g><circle cx="-36" cy="12" r="7" fill="#f5a78a"/><circle cx="36" cy="12" r="7" fill="#f5a78a"/><path fill="none" d="M-9 11Q0 23 9 11" stroke="#293b44" stroke-width="3" stroke-linecap="round"/></g><path fill="#39786d" d="M-52 -86Q-34 -142 3 -141Q43 -139 52 -86Z"/><rect x="-63" y="-95" width="126" height="17" fill="#245a51" rx="8"/><path fill="#f9bd4c" d="M-13 -104L1 -128L14 -104Z"/><path fill="#e76e43" d="M-16 -19L17 -19L7 -3L-7 -3Z"/>`,
+    teacher: `<path fill="#654237" d="M-52 -194Q-50 -251 0 -252Q55 -250 53 -194L64 -117H-64Z"/><rect x="-41" y="-134" width="82" height="107" fill="#f7eac6" rx="26"/><rect x="-47" y="-43" width="94" height="48" fill="#55796e" rx="8"/><path fill="none" d="M-34 -113L-68 -145" stroke="#ffdbad" stroke-width="17" stroke-linecap="round"/><path fill="none" d="M-34 -113L-56 -135" stroke="#f7eac6" stroke-width="24" stroke-linecap="round"/><path fill="none" d="M-68 -146L-167 -212" stroke="#745548" stroke-width="4" stroke-linecap="round"/><g transform="translate(0 -171)"><rect x="-48" y="-61" width="96" height="99" fill="#ffdbad" rx="40"/><path fill="#654237" d="M-52 -10Q-57 -92 5 -73Q67 -69 52 -9Q31 -18 16 -44Q-8 -22 -52 -10Z"/><g class="am-blink"><circle cx="-22" cy="1" r="5" fill="#293b44"/><circle cx="22" cy="1" r="5" fill="#293b44"/></g><circle cx="-36" cy="12" r="7" fill="#f5a78a"/><circle cx="36" cy="12" r="7" fill="#f5a78a"/><path fill="none" d="M-9 11Q0 23 9 11" stroke="#293b44" stroke-width="3" stroke-linecap="round"/><g stroke="#443d34" stroke-width="3" fill="none"><circle cx="-22" cy="0" r="17"/><circle cx="22" cy="0" r="17"/><path d="M-5 0H5"/></g></g>`,
+    guard: `<rect x="-105" y="-179" width="210" height="180" fill="#789887" rx="74"/><path fill="#87928b" d="M-125 -68L-76 -179L14 -201L85 -161L123 -41L71 0H-75Z"/><g transform="translate(0 -109) scale(1.42)"><g class="am-blink"><circle cx="-22" cy="1" r="5" fill="#293b44"/><circle cx="22" cy="1" r="5" fill="#293b44"/></g><circle cx="-36" cy="12" r="7" fill="#f5a78a"/><circle cx="36" cy="12" r="7" fill="#f5a78a"/><path fill="none" d="M-9 11Q0 23 9 11" stroke="#293b44" stroke-width="3" stroke-linecap="round"/></g><path fill="#39786d" d="M0 -184Q-69 -181 -65 -227Q-15 -224 0 -184Q6 -237 55 -243Q53 -186 0 -184Z"/><circle cx="0" cy="-40" r="19" fill="#f9bd4c"/><circle cx="0" cy="-40" r="12" fill="#fff9e7"/>`,
+    ribbon: `<circle cx="0" cy="0" r="62" fill="#c98c35"/><circle cx="0" cy="0" r="55" fill="#ffd776"/><circle cx="0" cy="0" r="43" fill="#fcbd4a"/>`
+  };
+
+  function paintScene(scene, pose, uid) {
+    const place = (key, x, y, zoom = 1, cls = '') => {
+      const form = ART[key].replace('MOUTH', ART[pose === 'think' || pose === 'oops' ? pose : 'smile']);
+      return `<g transform="translate(${x} ${y}) scale(${zoom})"><g class="${cls}">${form}</g></g>`;
+    };
+    const layer = (cls, content) => `<g class="${cls}">${content}</g>`;
+    const boy = (x, y, z) => place('boy', x, y, z, pose + ' am-breathe');
+    const pet = (x, y, z) => place('spirit', x, y, z, 'am-bob');
+    let inside = '';
+    if (scene === 'room' || scene === 'class' || scene === 'book') {
+      const actors = (scene === 'class' ? place('teacher', 776, 309, 1.03) : '') + boy(scene === 'class' ? 350 : 470, 390, 1.27);
+      inside = ART.room + actors + ART.desk + place('book', 453, 324, 0.81);
+      if (scene === 'book') inside += ART.magic + place('book', 485, 250, 1.55) + ART.pages;
+    } else if (scene === 'court') {
+      inside = ART.sky + ART.court + boy(337, 363, 1.16) + place('boy', 151, 341, 0.8, 'walk').replace(/#f9bd4c/g, '#89bfb7') + ART.ball;
+    } else if (scene === 'tunnel') {
+      inside = layer('am-spin', ART.tunnel + ART.pages + ART.magic + boy(482, 324, 1.07));
+    } else {
+      inside = ART.sky + layer('am-far', ART.hills + ART.mountain) + ART.woods;
+      if (scene === 'wind') inside += ART.pages;
+      if (['peak', 'guard', 'medal'].includes(scene)) inside += ART.magic;
+      inside += boy(scene !== 'peak' ? 283 : 452, 358, 1.12);
+      if (scene !== 'alone') inside += pet(scene !== 'guard' ? 691 : 461, 292, 1.07);
+      if (scene === 'guard') inside += place('guard', 720, 348, 1.18);
+      if (scene === 'medal') inside += place('ribbon', 486, 221, 1.1, 'am-bob');
+    }
+    return (`<div class="am-scene"><svg viewBox="0 0 960 400" role="img" aria-label="文字山故事插畫">${ART.defs}${layer('am-near', inside)}<rect width="960" height="400" opacity=".065" filter="url(#ZZpaper)" pointer-events="none"/></svg></div>`).replace(/ZZ/g, 'aim' + uid);
+  }
+
+  function pictureHtml(i, game = null) {
+    let [name, who, words, scene, pose] = STORY[i];
+    const number = (i >= 1 && i <= 15) ? `${String(i).padStart(2, '0')} / 15` : '故事終章';
+    if (i === 17 && game) {
+      words += '　' + game.records.filter(r => r.結果 === '答對').map(r => r.參考答案).join('、');
+    }
+    if (i === 24 && game) {
+      words = (game.lost ? '體力用完了，先休息吧。' : '這次的題卡用完了。') + words;
+    }
+    const caption = i === 0
+      ? '<small>國語探險繪本　／　第一冊</small><h2>翻字成詞｜消失的文字山</h2>每學會一個詞語，就離山頂更近一步。'
+      : `<small>${number}　${esc(name)}　·　${esc(who)}</small>${esc(words)}`;
+    return paintScene(scene, pose, i) + `<div class="am-caption">${caption}</div>`;
+  }
+
+  function mixHex(c1, c2, t) {
+    const a = [1, 3, 5].map(i => parseInt(c1.slice(i, i + 2), 16));
+    const b = [1, 3, 5].map(i => parseInt(c2.slice(i, i + 2), 16));
+    return '#' + a.map((x, idx) => Math.round(x + (b[idx] - x) * t).toString(16).padStart(2, '0')).join('');
+  }
+
+  function moodOf(game) {
+    if (!game) return 'normal';
+    if (game.done) return game.won ? 'happy' : 'oops';
+    if (!state.answered || !game.records.length) return 'normal';
+    const res = game.records[game.records.length - 1].結果;
+    return res === '答對' ? 'happy' : res === '待練習' ? 'oops' : 'normal';
+  }
+
+  function sayOf(game) {
+    if (!game) return '按「開始新局」就出發！';
+    const h = Math.min(climbHeight(game), game.goal);
+    if (game.done) return game.won ? '我登上山頂了！' : (game.lost ? '體力用完了，下次再挑戰！' : '題目用完了，差一點點！');
+    const last = game.records[game.records.length - 1];
+    if (state.answered && last) {
+      if (last.結果 === '答對') return game.combo >= 3 ? `連對 ${game.combo} 題，手感正好！` : `我爬到第 ${h} 個岩點了！`;
+      if (last.結果 === '待練習') {
+        if (game.lives === 1) return '只剩一顆心，小心！';
+        return last.作答 === '（時間到）' ? '太慢了，下次抓緊一點！' : '滑了一下，再試！';
+      }
+      return '這題先跳過。';
+    }
+    if (!game.records.length) return `出發！目標 ${game.goal} 個岩點。`;
+    return `我在第 ${h} 個岩點，還差 ${game.goal - h} 個。`;
+  }
+
+  function meCardHtml(game = null) {
+    const lives = !game || game.lives === null ? '' : ('❤️'.repeat(Math.max(game.lives, 0)) + '🤍'.repeat(LIVES - Math.max(game.lives, 0)));
+    const height = !game ? '' : `⛰️ ${Math.min(climbHeight(game), game.goal)} / ${game.goal}`;
+    return `<div class="ztk-me"><div class="ztk-me-top">${avatarSvg(moodOf(game), 4)}<div><b>${esc(PROFILE.name)}</b><div>${lives}</div><div>${height}</div></div></div><div class="ztk-say">${esc(sayOf(game))}</div></div>`;
+  }
+
+  function cliffHtml(game) {
+    const n = game.goal, h = Math.min(climbHeight(game), n);
+    const W = 150, H = 420, base = 22, top = 100;
+    const step = (H - base - top) / n, t = h / n, summit = h === n;
+    const pts = [[75, H - base]];
+    for (let i = 1; i <= n; i++) {
+      const amp = 34 * (1 - 0.85 * i / n);
+      pts.push([75 + (i % 2 === 0 ? amp : -amp), H - base - i * step]);
+    }
+    const last = game.records.length ? game.records[game.records.length - 1].結果 : '';
+    const move = last === '答對' ? 'ztk-hop' : last === '待練習' ? 'ztk-slip' : '';
+    const sky = mixHex(COLORS.MAUVE, '#E4F0F8', t);
+    const sunY = H * 0.62 - t * (H * 0.62 - 26);
+    const svg = [
+      `<rect width="${W}" height="${H}" fill="${sky}"/>`,
+      `<circle cx="122" cy="${sunY.toFixed(0)}" r="15" fill="${COLORS.CREAM}"/>`,
+      `<polygon points="0,${H} 0,${(H*0.62).toFixed(0)} 30,${(H*0.38).toFixed(0)} 62,${top-26} 75,${top-34} 90,${top-22} 118,${(H*0.3).toFixed(0)} ${W},${(H*0.55).toFixed(0)} ${W},${H}" fill="${COLORS.ROCK}"/>`,
+      `<polygon points="75,${top-34} 90,${top-22} 118,${(H*0.3).toFixed(0)} 96,${(H*0.34).toFixed(0)}" fill="${COLORS.INK}" opacity=".18"/>`,
+      `<polygon points="0,${H-34} 70,${H-56} ${W},${H-40} ${W},${H} 0,${H}" fill="${COLORS.SAGE}"/>`,
+      `<polygon points="56,${H-12} 112,${H-34} ${W},${H-26} ${W},${H} 56,${H}" fill="${COLORS.GREEN}"/>`
+    ];
+    const donePts = pts.slice(0, h + 1).map(([x, y]) => `${x.toFixed(0)},${y.toFixed(0)}`).join(' ');
+    const todoPts = pts.slice(h).map(([x, y]) => `${x.toFixed(0)},${y.toFixed(0)}`).join(' ');
+    svg.push(`<polyline points="${todoPts}" fill="none" stroke="${COLORS.INK}" stroke-width="2" stroke-dasharray="5 5"/>`);
+    if (h) svg.push(`<polyline points="${donePts}" fill="none" stroke="${COLORS.INK}" stroke-width="3"/>`);
+    for (let i = 1; i <= n; i++) {
+      const [x, y] = pts[i];
+      const fill = i <= h ? COLORS.GREEN : '#cdc6ba';
+      svg.push(`<polygon points="${(x-11).toFixed(0)},${(y+5).toFixed(0)} ${(x-4).toFixed(0)},${(y-7).toFixed(0)} ${(x+10).toFixed(0)},${(y-5).toFixed(0)} ${(x+12).toFixed(0)},${(y+6).toFixed(0)}" fill="${fill}" stroke="${COLORS.INK}" stroke-width="1"/>`);
+      const tx = x <= 75 ? x + 16 : x - 24;
+      svg.push(`<text x="${tx.toFixed(0)}" y="${(y+5).toFixed(0)}" font-size="13" font-weight="bold" fill="${COLORS.INK}">${i}</text>`);
+    }
+    const [fx, fy] = pts[pts.length - 1];
+    const pole = summit ? 40 : 20;
+    svg.push(`<g class="${summit ? 'ztk-raise' : ''}"><rect x="${(fx-1).toFixed(0)}" y="${(fy-6-pole).toFixed(0)}" width="3" height="${pole}" fill="${COLORS.INK}"/><polygon points="${(fx+2).toFixed(0)},${(fy-6-pole).toFixed(0)} ${(fx+26).toFixed(0)},${(fy-pole).toFixed(0)} ${(fx+2).toFixed(0)},${(fy+6-pole).toFixed(0)}" fill="${COLORS.RED}" stroke="${COLORS.INK}" stroke-width="1"/></g>`);
+    if (summit) {
+      [[fx - 34, fy - 30], [fx + 30, fy - 46], [fx + 36, fy - 8]].forEach(([sx, sy]) => {
+        svg.push(`<polygon class="ztk-spark" points="${sx.toFixed(0)},${(sy-8).toFixed(0)} ${(sx+4).toFixed(0)},${sy.toFixed(0)} ${sx.toFixed(0)},${(sy+8).toFixed(0)} ${(sx-4).toFixed(0)},${sy.toFixed(0)}" fill="${COLORS.MUSTARD}"/>`);
+      });
+    }
+    svg.push(`<text x="58" y="${H-5}" font-size="13" font-weight="bold" fill="${COLORS.PAPER}">起點</text>`);
+    const [cx, cy] = pts[h];
+    const cap = summit ? '🎉 登上山頂！' : `爬了 ${h} / ${n} 個岩點`;
+    return `<div class="aim-route"><div class="ztk-cliff"><svg width="${W}" height="${H}" style="position:absolute;left:0;top:0">${svg.join('')}</svg><div class="me" style="left:${(cx - (summit ? 52 : 27)).toFixed(0)}px;bottom:${(H - cy).toFixed(0)}px"><span class="${move}" style="display:inline-block">${climber(48, moodOf(game))}</span></div></div><div class="ztk-cliffcap">${cap}</div></div>`;
+  }
+
+  // ==================== 7. 應用程式狀態與介面控制 ====================
+  const review = new ReviewBook();
+  const prefs = { sound: true, anim: true, auto: true };
+  const setupState = { mode: '自由練習', unit: DEFAULT_UNIT, grade: 0, rounds: 5, showDress: !PROFILE.saved };
+  const nav = { screen: 'home', index: 0 };
+  const state = { game: null, campaign: null, unit: null, mode: null, shownAt: 0, answered: false, recorded: false, timerId: null, tickId: null, autoId: null };
+
+  const mainPanel = document.getElementById('mainPanel');
+
+  function clearTimers() {
+    if (state.timerId) { clearTimeout(state.timerId); state.timerId = null; }
+    if (state.tickId) { clearInterval(state.tickId); state.tickId = null; }
+    if (state.autoId) { clearTimeout(state.autoId); state.autoId = null; }
+  }
+
+  function stopRound() {
+    clearTimers();
+    state.game = null; state.campaign = null; state.unit = null; state.answered = false; state.recorded = false;
+  }
+
+  function applyAnimClass() {
+    mainPanel.classList.toggle('aim-still', !prefs.anim);
+  }
+
+  function togglesHtml() {
+    return `<div class="row">
+      <label class="ztk-toggle-label"><input type="checkbox" data-pref="sound" ${prefs.sound ? 'checked' : ''}>音效</label>
+      <label class="ztk-toggle-label"><input type="checkbox" data-pref="anim" ${prefs.anim ? 'checked' : ''}>動畫</label>
+      <label class="ztk-toggle-label"><input type="checkbox" data-pref="auto" ${prefs.auto ? 'checked' : ''}>答對自動下一輪</label>
+    </div>`;
+  }
+
+  function bindToggles(container) {
+    container.querySelectorAll('input[data-pref]').forEach(el => {
+      el.addEventListener('change', () => {
+        prefs[el.dataset.pref] = el.checked;
+        if (el.dataset.pref === 'anim') applyAnimClass();
+      });
+    });
+  }
+
+  function bannerHtml() {
+    if (DATA_STATUS === 'loaded') {
+      return `<div class="ztk-ok-banner">✅ ${esc(DATA_MSG)}</div>`;
+    }
+    return `<div class="ztk-warn">
+      <div>⚠️ ${esc(DATA_MSG)}</div>
+      <div class="row" style="margin-top:8px">
+        <label class="ztk-plain" style="display:inline-flex;align-items:center;font-size:14px;min-height:36px;padding:4px 12px">
+          📂 手動載入 words_v2.csv / units_kangxuan.csv
+          <input type="file" id="csvLoader" accept=".csv" multiple style="display:none">
+        </label>
+      </div>
+    </div>`;
+  }
+
+  function bindCsvLoader(container) {
+    const input = container.querySelector('#csvLoader');
+    if (!input) return;
+    input.addEventListener('change', async () => {
+      for (const file of input.files) {
+        const text = await file.text();
+        if (file.name.includes('unit')) applyUnitsCSV(text);
+        else applyWordsCSV(text);
+      }
+      if (nav.screen === 'home') renderHome();
+      else if (nav.screen === 'setup') renderSetup();
+    });
+  }
+
+  // ---------- 首頁 ----------
+  function renderHome() {
+    stopRound();
+    nav.screen = 'home';
+    mainPanel.innerHTML = `
+      <div class="aim-stage no-click">${pictureHtml(0)}</div>
+      <div class="row" style="margin-top:12px">
+        <button class="ztk-btn" id="btnStartStory">開始冒險</button>
+        <button class="ztk-plain" id="btnFree">自由練習</button>
+        <button class="ztk-plain" id="btnAch">我的成就</button>
+        <button class="ztk-plain" id="btnSetup">遊戲設定</button>
+      </div>
+      ${togglesHtml()}
+      ${bannerHtml()}
+    `;
+    document.getElementById('btnStartStory').onclick = () => renderStory(1);
+    document.getElementById('btnFree').onclick = () => renderSetup('自由練習');
+    document.getElementById('btnAch').onclick = renderAchievements;
+    document.getElementById('btnSetup').onclick = () => renderSetup();
+    bindToggles(mainPanel);
+    bindCsvLoader(mainPanel);
+    applyAnimClass();
+  }
+
+  // ---------- 故事頁 ----------
+  function renderStory(i) {
+    clearTimers();
+    nav.screen = 'story';
+    nav.index = i;
+    const ending = i > 15;
+    const goEnd = () => ending ? renderResult() : renderSetup();
+    const forward = () => {
+      if (nav.screen !== 'story' || nav.index !== i) return;
+      if ([15, 23, 25].includes(i)) goEnd();
+      else if (i !== 11) renderStory(i + 1);
+    };
+
+    let choiceHtml = '';
+    if (i === 11) {
+      choiceHtml = `<button class="ztk-btn" id="btnYes">好！交給我吧！</button>
+                    <button class="ztk-plain" id="btnNo">我還不太會造詞…</button>`;
+    } else {
+      const label = i === 15 ? '開始第一次挑戰' : ([23, 25].includes(i) ? '看練習筆記' : '下一頁　›');
+      choiceHtml = `<button class="ztk-btn" id="btnNext">${label}</button>`;
+    }
+    const replayTarget = !ending ? 1 : (i < 24 ? 16 : 24);
+    const skipBtn = ![15, 23, 25].includes(i)
+      ? `<button class="ztk-plain" id="btnSkip">${ending ? '直接看結算' : '略過故事'}</button>` : '';
+
+    mainPanel.innerHTML = `
+      <div class="aim-stage ${i === 11 ? 'no-click' : ''}" id="storyStage">${pictureHtml(i, state.game)}</div>
+      <div class="row" style="margin-top:12px">
+        ${choiceHtml}
+        <button class="ztk-plain" id="btnReplay">重播本篇</button>
+        ${skipBtn}
+      </div>
+      ${togglesHtml()}
+    `;
+    if (i === 11) {
+      document.getElementById('btnYes').onclick = () => renderStory(13);
+      document.getElementById('btnNo').onclick = () => renderStory(12);
+    } else {
+      document.getElementById('btnNext').onclick = forward;
+      document.getElementById('storyStage').onclick = forward;
+    }
+    document.getElementById('btnReplay').onclick = () => renderStory(replayTarget);
+    if (skipBtn) document.getElementById('btnSkip').onclick = goEnd;
+    bindToggles(mainPanel);
+    applyAnimClass();
+    if ([5, 8, 15, 19].includes(i)) playSound('跳過');
+  }
+
+  // ---------- 設定頁 ----------
+  function availableUnits() {
+    return UNITS.filter(([, ch]) => distinctWords(unitCards(CARDS, ch)) >= 5);
+  }
+
+  function renderSetup(forceMode = null) {
+    stopRound();
+    nav.screen = 'setup';
+    const hasData = CARDS.length > BUILTIN.length;
+    const units = availableUnits();
+    const modes = ['自由練習', ...(hasData && units.length ? ['康軒單元'] : []), ...(hasData ? ['闖關升級'] : []), '錯題重練'];
+    if (forceMode && modes.includes(forceMode)) setupState.mode = forceMode;
+    else if (!modes.includes(setupState.mode)) setupState.mode = (hasData && units.length) ? '康軒單元' : '自由練習';
+
+    if (units.length && !units.some(([u]) => u === setupState.unit)) {
+      setupState.unit = units.some(([u]) => u === DEFAULT_UNIT) ? DEFAULT_UNIT : units[0][0];
+    }
+
+    const gradeOpts = [0, 1, 2, 3, 4, 5, 6, 'all'].filter(g => g === 'all' ? hasData : CARDS.some(c => c.grade === g));
+    if (!gradeOpts.includes(setupState.grade)) setupState.grade = 0;
+
+    let maxR = MAX_ROUNDS;
+    if (setupState.mode === '康軒單元') {
+      const found = units.find(([u]) => u === setupState.unit);
+      maxR = found ? Math.min(MAX_ROUNDS, distinctWords(unitCards(CARDS, found[1]))) : 5;
+    } else if (setupState.mode === '自由練習') {
+      maxR = Math.min(MAX_ROUNDS, distinctWords(pickCards(CARDS, setupState.grade)));
+    }
+    maxR = Math.max(1, maxR);
+    if (setupState.rounds > maxR) setupState.rounds = maxR;
+
+    const statusMsg = setupState.mode === '錯題重練' ? `錯題本目前有 ${review.size} 個詞。`
+      : setupState.mode === '闖關升級' ? '從一年級開始，每關答對 5 題登上山頂就升級，生命扣完要重來這一關。'
+      : setupState.mode === '康軒單元' ? `康軒 ${setupState.unit}：要填的字都是這一課的生字。` : '';
+
+    const dressBox = setupState.showDress ? `
+      <div class="ztk-setup">
+        <div class="ztk-lab" style="font-size:18px;margin-bottom:8px">🧢 你的登山者：選一頂安全帽，取個名字</div>
+        <div class="row" style="gap:16px">
+          <div class="ztk-pick" id="dressPreview">${avatarSvg('happy', 6, PROFILE.helmet)}</div>
+          <div>
+            <div class="ztk-field" style="margin-bottom:8px">
+              <div class="ztk-lab">名字（最多 8 個字）</div>
+              <input type="text" id="nameInput" maxlength="8" value="${esc(PROFILE.saved ? PROFILE.name : '')}" placeholder="${DEFAULT_NAME}">
+            </div>
+            <div class="ztk-field" style="margin-bottom:10px">
+              <div class="ztk-lab">安全帽</div>
+              <div class="helmet-group">
+                ${Object.keys(HELMETS).map(h => `<button type="button" class="helmet-btn ${PROFILE.helmet === h ? 'active' : ''}" data-helmet="${h}">${h}</button>`).join('')}
+              </div>
+            </div>
+            <div class="row">
+              <button class="ztk-btn" id="btnSaveDress">就是我了！</button>
+              <button class="ztk-plain" id="btnSkipDress">先跳過</button>
+            </div>
+          </div>
+        </div>
+      </div>` : '';
+
+    mainPanel.innerHTML = `
+      <h2 style="margin-top:0">準備出發</h2>
+      ${bannerHtml()}
+      ${dressBox}
+      <div class="row">
+        ${meCardHtml(null)}
+        <button class="ztk-plain" id="btnToggleDress">🧢 換裝</button>
+      </div>
+      <div class="row row-end" style="margin-top:12px">
+        <div class="ztk-field">
+          <div class="ztk-lab">模式</div>
+          <select id="selMode">${modes.map(m => `<option value="${m}" ${setupState.mode === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
+        </div>
+        ${setupState.mode === '康軒單元' ? `
+        <div class="ztk-field">
+          <div class="ztk-lab">單元</div>
+          <select id="selUnit">${units.map(([u, ch]) => `<option value="${u}" ${setupState.unit === u ? 'selected' : ''}>${esc(u)}：${esc(ch.slice(0,8))}…</option>`).join('')}</select>
+        </div>` : ''}
+        ${setupState.mode === '自由練習' ? `
+        <div class="ztk-field">
+          <div class="ztk-lab">題庫</div>
+          <select id="selGrade">${gradeOpts.map(g => `<option value="${g}" ${String(setupState.grade) === String(g) ? 'selected' : ''}>${GRADE_NAMES[g]}</option>`).join('')}</select>
+        </div>` : ''}
+        ${(setupState.mode === '自由練習' || setupState.mode === '康軒單元') ? `
+        <div class="ztk-field">
+          <div class="ztk-lab">岩點數（1–${maxR}）</div>
+          <input type="number" id="inpRounds" min="1" max="${maxR}" value="${setupState.rounds}" style="width:90px">
+        </div>` : ''}
+        <button class="ztk-btn" id="btnPlay" style="height:44px">開始新局</button>
+      </div>
+      <div id="setupStatus" style="color:#8A5A44;font-weight:bold;min-height:24px">${esc(statusMsg)}</div>
+      ${togglesHtml()}
+      <details class="ztk-rules" open>
+        <summary>📖 怎麼玩</summary>
+        <ul>
+          <li>🏔️ 答對一題往上爬一個岩點，爬到山頂就贏。</li>
+          <li>⏳ 每題 15 到 30 秒，線索越長時間越多；越快答對分數越高。</li>
+          <li>❤️ 答錯或時間到扣一顆，三顆扣完就輸；跳過不扣命。</li>
+          <li>💡 卡關可用提示（每局 2 次），用了那題只拿 5 分。</li>
+        </ul>
+      </details>
+      <div class="row">
+        <button class="ztk-plain" id="btnHome">回到首頁</button>
+        <button class="ztk-plain" id="btnStory">重播故事</button>
+        <button class="ztk-plain" id="btnAch2">我的成就</button>
+      </div>
+    `;
+
+    if (setupState.showDress) {
+      let tempHelmet = PROFILE.helmet;
+      mainPanel.querySelectorAll('.helmet-btn').forEach(btn => {
+        btn.onclick = () => {
+          tempHelmet = btn.dataset.helmet;
+          mainPanel.querySelectorAll('.helmet-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.getElementById('dressPreview').innerHTML = avatarSvg('happy', 6, tempHelmet);
+        };
+      });
+      document.getElementById('btnSaveDress').onclick = () => {
+        const name = (document.getElementById('nameInput').value || '').trim().slice(0, 8) || DEFAULT_NAME;
+        PROFILE = { name, helmet: tempHelmet, saved: true };
+        safeSet('profile', PROFILE);
+        setupState.showDress = false;
+        renderSetup();
+      };
+      document.getElementById('btnSkipDress').onclick = () => {
+        PROFILE = { name: DEFAULT_NAME, helmet: '芥末黃', saved: true };
+        safeSet('profile', PROFILE);
+        setupState.showDress = false;
+        renderSetup();
+      };
+    }
+
+    document.getElementById('btnToggleDress').onclick = () => { setupState.showDress = !setupState.showDress; renderSetup(); };
+    document.getElementById('selMode').onchange = e => { setupState.mode = e.target.value; renderSetup(); };
+    const selUnit = document.getElementById('selUnit');
+    if (selUnit) selUnit.onchange = e => { setupState.unit = e.target.value; renderSetup(); };
+    const selGrade = document.getElementById('selGrade');
+    if (selGrade) selGrade.onchange = e => { setupState.grade = e.target.value === 'all' ? 'all' : Number(e.target.value); renderSetup(); };
+    const inpRounds = document.getElementById('inpRounds');
+    if (inpRounds) inpRounds.onchange = e => { setupState.rounds = Math.max(1, Math.min(maxR, parseInt(e.target.value, 10) || 5)); };
+
+    document.getElementById('btnPlay').onclick = startNewGame;
+    document.getElementById('btnHome').onclick = renderHome;
+    document.getElementById('btnStory').onclick = () => renderStory(1);
+    document.getElementById('btnAch2').onclick = renderAchievements;
+    bindToggles(mainPanel);
+    bindCsvLoader(mainPanel);
+    applyAnimClass();
+  }
+
+  // ---------- 開始遊戲與作答 ----------
+  function startNewGame() {
+    try {
+      state.campaign = null; state.unit = null;
+      let game;
+      if (setupState.mode === '闖關升級') {
+        state.campaign = new Campaign(review);
+        game = state.campaign.newGame();
+      } else if (setupState.mode === '康軒單元') {
+        const found = availableUnits().find(([u]) => u === setupState.unit);
+        if (!found) throw new Error('目前無可用課次，請改用自由練習。');
+        const pool = lessonPool(CARDS, found[1]);
+        game = new WordGame({ rounds: setupState.rounds, grade: 'any', cards: pool, priority: review.cards(), lives: LIVES, summit: true });
+        state.unit = setupState.unit;
+      } else if (setupState.mode === '錯題重練') {
+        if (!review.size) throw new Error('錯題本是空的，先玩一局吧！');
+        const n = distinctWords(review.cards());
+        game = new WordGame({ rounds: Math.min(MAX_ROUNDS, n), grade: 'any', cards: review.cards(), lives: LIVES, summit: true });
+      } else {
+        game = new WordGame({ rounds: setupState.rounds, grade: setupState.grade, priority: review.cards(), lives: LIVES, summit: true });
+      }
+      launchGame(game);
+    } catch (err) {
+      const st = document.getElementById('setupStatus');
+      if (st) st.textContent = err.message;
+    }
+  }
+
+  function launchGame(game) {
+    clearTimers();
+    state.game = game;
+    state.mode = setupState.mode;
+    state.recorded = false;
+    state.answered = false;
+    nav.screen = 'playing';
+    renderQuestion();
+  }
+
+  function tilesHtml(card, fill = null, mood = '') {
+    const blank = fill ? `<div class="ztk-tile ztk-flip ${mood}">${esc(fill)}</div>` : `<div class="ztk-tile ztk-blank">？</div>`;
+    const base = `<div class="ztk-tile ${fill ? 'ztk-flip ' + mood : ''}">${esc(card.base)}</div>`;
+    return `<div class="ztk-q">${card.side === '左' ? blank + base : base + blank}</div>`;
+  }
+
+  function hudHtml(pop = false) {
+    const game = state.game, camp = state.campaign;
+    const parts = [];
+    if (state.mode) parts.push(`🎮 ${esc(state.mode)}`);
+    if (camp) parts.push(`🏰 第 ${camp.index + 1} 關｜${GRADE_NAMES[camp.level]}`);
+    if (state.unit) parts.push(`📚 康軒 ${esc(state.unit)}`);
+    parts.push(`第 ${game.records.length + (game.done ? 0 : 1)} 題`);
+    const score = game.score + (camp ? camp.total : 0);
+    parts.push(`⭐ <span class="${pop ? 'ztk-pop' : ''}">${score}</span> 分`);
+    if (game.combo >= 2) parts.push(`<span class="ztk-pop">🔥 連對 ${game.combo}</span>`);
+    if (game.hints_left !== null) parts.push(`💡×${game.hints_left}`);
+    return `<div class="ztk-hud">${parts.map(p => `<span>${p}</span>`).join('')}</div>`;
+  }
+
+  function renderQuestion() {
+    clearTimers();
+    const game = state.game;
+    const [card, options] = game.current();
+    const limit = timeLimit(card);
+    state.answered = false;
+    state.shownAt = performance.now();
+
+    const sourceTag = (state.campaign || state.unit) ? '' : `<p class="ztk-tag">${card.grade === 0 ? '自編題' : GRADE_NAMES[card.grade] + '生字'}</p>`;
+    const hintOpts = game.hintOptions();
+
+    mainPanel.innerHTML = `
+      <div class="row" style="justify-content:space-between">
+        <div id="meSlot">${meCardHtml(game)}</div>
+        <div>${togglesHtml()}</div>
+      </div>
+      <div class="aim-gridplay">
+        <div id="cliffSlot">${cliffHtml(game)}</div>
+        <div>
+          <div id="hudSlot">${hudHtml(false)}</div>
+          <div id="boardSlot">
+            ${sourceTag}
+            <div class="aim-note">字寶　幫「${esc(card.base)}」找一位夥伴，填在${card.side}邊。</div>
+            <div class="ztk-clue">💬 ${esc(card.clue)}</div>
+            ${tilesHtml(card)}
+            <div class="ztk-clock" id="clockTxt">⏳ 剩 ${limit} 秒</div>
+            <div class="ztk-timer"><div style="animation-duration:${limit}s"></div></div>
+            ${(card.clue_type === '辭典釋義' || card.example) ? '<p class="ztk-note">釋義與例句出自教育部《重編國語辭典修訂本》（CC BY-ND 3.0 TW）</p>' : ''}
+            <div class="row" id="optRow" style="margin-top:10px">
+              ${options.map(c => `<button class="ztk-opt" data-ch="${esc(c)}">${esc(c)}</button>`).join('')}
+              <button class="ztk-plain" id="btnSkipQ" style="width:70px;height:70px">跳過</button>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="ztk-plain" id="btnHintZy" ${hintOpts.includes('注音') ? '' : 'disabled'}>🔊 ㄅㄆㄇ</button>
+              <button class="ztk-plain" id="btnHintDel" ${hintOpts.includes('刪兩張') ? '' : 'disabled'}>✂️ 刪兩張</button>
+              <span class="ztk-hintmsg" id="hintMsg"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="ztk-plain" id="btnAbort">結束本局並回首頁</button>
+      </div>
+    `;
+
+    bindToggles(mainPanel);
+    applyAnimClass();
+    document.getElementById('btnAbort').onclick = renderHome;
+
+    // 倒數計時器
+    let remain = limit;
+    const clockEl = document.getElementById('clockTxt');
+    state.tickId = setInterval(() => {
+      remain = Math.max(0, remain - 1);
+      if (clockEl) clockEl.textContent = `⏳ 剩 ${remain} 秒`;
+    }, 1000);
+    state.timerId = setTimeout(() => handlePick(null, true), limit * 1000 + 200);
+
+    // 選項與跳過
+    mainPanel.querySelectorAll('.ztk-opt').forEach(btn => {
+      btn.onclick = () => handlePick(btn.dataset.ch, false);
+    });
+    document.getElementById('btnSkipQ').onclick = () => handlePick(null, false);
+
+    // 提示按鈕
+    const refreshHints = () => {
+      const opts = game.hintOptions();
+      document.getElementById('btnHintZy').disabled = !opts.includes('注音');
+      document.getElementById('btnHintDel').disabled = !opts.includes('刪兩張');
+      document.getElementById('hudSlot').innerHTML = hudHtml(false);
+    };
+    document.getElementById('btnHintZy').onclick = () => {
+      if (state.answered) return;
+      const info = game.useHint('注音');
+      document.getElementById('hintMsg').textContent = '🔊 ' + info;
+      refreshHints();
+    };
+    document.getElementById('btnHintDel').onclick = () => {
+      if (state.answered) return;
+      const gone = game.useHint('刪兩張');
+      mainPanel.querySelectorAll('.ztk-opt').forEach(b => { if (gone.includes(b.dataset.ch)) b.disabled = true; });
+      document.getElementById('hintMsg').textContent = '拿掉兩張不對的牌了。';
+      refreshHints();
+    };
+  }
+
+  function handlePick(selection, timedOut) {
+    if (state.answered) return;
+    state.answered = true;
+    clearTimers();
+    const game = state.game;
+    const [card] = game.current();
+    const limit = timeLimit(card);
+    const seconds = timedOut ? limit + 0.01 : (performance.now() - state.shownAt) / 1000;
+    const rec = game.answer(selection, seconds);
+    playSound(rec.結果);
+
+    const mood = rec.結果 === '答對' ? 'ztk-ok' : 'ztk-bad';
+    const wording = rec.結果 === '答對'
+      ? `答對了！+${rec.得分} 分（${rec.秒數.toFixed(1)} 秒）`
+      : rec.結果 === '跳過' ? '本輪跳過，不扣命。'
+      : (rec.作答 === '（時間到）' ? '⏰ 時間到！扣一顆 ❤️' : `「${rec.作答}」不是這題的詞，扣一顆 ❤️`);
+
+    document.getElementById('meSlot').innerHTML = meCardHtml(game);
+    document.getElementById('cliffSlot').innerHTML = cliffHtml(game);
+    document.getElementById('hudSlot').innerHTML = hudHtml(rec.結果 === '答對');
+
+    const autoHint = (rec.結果 === '答對' && prefs.auto)
+      ? `<p style="color:#285849;font-size:15px">${game.done ? '5 秒後自動看結算' : '5 秒後自動進入下一題'}，讀完也可以直接按下方按鈕。</p>` : '';
+
+    document.getElementById('boardSlot').innerHTML = `
+      <div class="ztk-clue">${esc(card.clue)}</div>
+      <p style="font-size:20px"><b>${esc(wording)}</b>　答案：「${esc(wordOf(card))}」</p>
+      ${tilesHtml(card, card.target, mood)}
+      ${card.example ? `<div class="ztk-ex">📖 辭典例句：「${esc(card.example)}」</div>` : ''}
+      ${rec.結果 === '答對' ? '<p>🧗 往上爬一格！</p>' : ''}
+      ${autoHint}
+      <button class="ztk-btn" id="btnNextQ">${game.done ? '看結算' : '下一輪'}</button>
+    `;
+
+    const advance = () => {
+      clearTimers();
+      if (game.done) finishGame();
+      else renderQuestion();
+    };
+    document.getElementById('btnNextQ').onclick = advance;
+    if (rec.結果 === '答對' && prefs.auto) {
+      state.autoId = setTimeout(advance, 5000);
+    }
+  }
+
+  function finishGame() {
+    const game = state.game;
+    if (!state.recorded) {
+      state.recorded = true;
+      review.update(game);
+      const modeKey = state.unit || state.mode;
+      rememberGame(game, modeKey);
+      const [oldBest, isNew] = updateBest(modeKey, game.score);
+      state.bestInfo = { oldBest, isNew };
+      if (state.campaign) {
+        state.campOutcome = state.campaign.finish(game);
+        playSound(state.campOutcome === '過關' ? '過關' : state.campOutcome === '全破' ? '全破' : '待練習');
+      } else {
+        playSound(game.won ? '全破' : '待練習');
+      }
+    }
+    renderStory(game.won ? 16 : 24);
+  }
+
+  // ---------- 結算頁 ----------
+  function reportHtml(game) {
+    const d = diagnosis(game);
+    const grid = Object.entries(d).map(([label, words]) =>
+      `<div><b>${label} · ${words.length}</b><br>${esc(words.join('、')) || '—'}</div>`
+    ).join('');
+    const focus = d['待練習'][0] || d['跳過'][0] || d['使用提示'][0] || d['思考較久'][0];
+    const advice = (d['待練習'].length || d['跳過'].length)
+      ? `打開錯題本，先用自己的話解釋「${focus}」，再試一次。`
+      : focus ? `試著不看提示，說說「${focus}」可以怎麼用。`
+      : '這一局都能獨立答對！選一個詞，試著說出完整的句子。';
+    const notes = review.cards().slice(0, 12).map(c => wordOf(c) + (review.box(c) === 2 ? '（再對 1 次）' : '（再對 2 次）')).join('、');
+    return `<section class="aim-report"><h3>我的練習筆記</h3><div class="aim-grid">${grid}</div><p><b>字寶的建議　</b>${esc(advice)}</p><p>錯題本優先複習（最多列 12 筆）　${esc(notes || '目前沒有待複習的詞')}</p><small>思考較久指答對且用時達該題時限的 80%。各項可重疊，僅反映本局作答情形。</small></section>`;
+  }
+
+  function chartHtml(game) {
+    const top = Math.max(25, ...game.records.map(r => r.得分));
+    const cols = game.records.map((r, idx) => {
+      const tip = `第 ${idx+1} 輪 ${r.參考答案}｜${r.結果}｜+${r.得分} 分` + (r.秒數 != null ? `｜${r.秒數.toFixed(1)} 秒` : '');
+      const mark = r.得分 || (r.結果 === '待練習' ? '✗' : '跳');
+      return `<div class="ztk-col" title="${esc(tip)}"><span>${mark}</span><div class="ztk-bar ${r.得分 ? '' : 'zero'}" style="height:${Math.round(r.得分 / top * 100)}%;animation-delay:${((idx+1)*0.05).toFixed(2)}s"></div><span>${idx+1}</span></div>`;
+    }).join('');
+    return `<p style="margin:10px 0 0;color:#666">每輪得分（滑過長條看詳情）</p><div class="ztk-chart">${cols}</div>`;
+  }
+
+  function renderResult() {
+    nav.screen = 'result';
+    const game = state.game, camp = state.campaign;
+    if (!game) return renderHome();
+    const stats = game.stats(), total = game.records.length;
+    const { oldBest = 0, isNew = false } = state.bestInfo || {};
+    const got = earnedBadges(game);
+
+    const winBox = (t, s) => `<div class="ztk-end ztk-win">${endArt(true)}<div><h2>${t}</h2>${s}</div></div>`;
+    const loseBox = (t, s) => `<div class="ztk-end ztk-lose">${endArt(false)}<div><h2>${t}</h2>${s}</div></div>`;
+    let extra = '', mainBtnHtml = '';
+    if (camp) {
+      const o = state.campOutcome;
+      extra = o === '過關' ? winBox('🎉 過關！', `下一關：${GRADE_NAMES[camp.level]}，累積 ${camp.total} 分`)
+        : o === '全破' ? winBox('🏆 六個年級全部破關！', `總分 ${camp.total}`)
+        : o === '再挑戰' ? loseBox('差一點！', '題目用完了還沒登頂。先看下面的錯詞，再挑戰一次。')
+        : loseBox('💔 生命用完了', '沒關係，看看下面的錯詞，馬上從這一關再挑戰。');
+      if (o !== '全破') mainBtnHtml = `<button class="ztk-btn" id="btnNextCamp">${o === '過關' ? '下一關' : '從這一關再挑戰'}</button>`;
+    } else {
+      extra = game.lost ? loseBox('💔 生命用完了', `爬到第 ${climbHeight(game)} / ${game.goal} 個岩點。看看錯詞，馬上再來一局！`)
+        : !game.won ? loseBox('題目用完了', `差 ${game.goal - climbHeight(game)} 個岩點就登頂。看看錯詞，再試一次！`)
+        : winBox('🏆 登上山頂！', `答了 ${total} 題、爬完 ${game.goal} 個岩點，得 ${game.score} 分`);
+      mainBtnHtml = `<button class="ztk-btn" id="btnAgain">馬上再來一局</button>`;
+    }
+
+    const statCards = [
+      ['本局得分', game.score], ['最高連對', game.bestCombo],
+      ['答對率', Math.round(stats['答對'] / total * 100) + '%'],
+      ['錯題本', review.size], ['個人最佳', Math.max(oldBest, game.score)]
+    ].map(([k, v]) => `<div class="ztk-stat"><b>${v}</b><span>${k}</span></div>`).join('');
+
+    const badgesHtml = Object.keys(BADGES).map(b => {
+      const on = got.includes(b);
+      return `<div class="ztk-badge ${on ? '' : 'off'}">${BADGE_ART[b]}<b>${b.split(' ')[1]}</b><span>${on ? '已解鎖' : BADGES[b]}</span></div>`;
+    }).join('');
+
+    const wrongRows = game.records.filter(r => r.結果 !== '答對')
+      .map(r => `<li>${esc(r.題目字)}：${esc(r.作答)} → ${esc(r.參考答案)}</li>`).join('');
+
+    mainPanel.innerHTML = `
+      ${extra}
+      <h3>本局結算</h3>
+      <div class="ztk-stats">${statCards}</div>
+      <p><b>徽章</b>（解鎖 ${got.length} / ${Object.keys(BADGES).length}）</p>
+      <div>${badgesHtml}</div>
+      ${isNew ? '<p>🎊 新的個人最佳紀錄！</p>' : ''}
+      <p>答對 ${stats['答對']}｜待練習 ${stats['待練習']}｜跳過 ${stats['跳過']}</p>
+      ${reportHtml(game)}
+      ${chartHtml(game)}
+      ${wrongRows ? `<p>再練一次這些詞（已放進錯題本，之後會優先出現，隔局答對兩次才移出）：</p><ul>${wrongRows}</ul>` : '<p>這一局全部答對！</p>'}
+      <div class="row" style="margin-top:12px">
+        ${mainBtnHtml}
+        <button class="ztk-plain" id="btnResAch">查看錯詞筆記</button>
+        <button class="ztk-plain" id="btnResRev">錯題重練</button>
+        <button class="ztk-plain" id="btnResCfg">選另一座山</button>
+        <button class="ztk-plain" id="btnResHome">回到首頁</button>
+      </div>
+      ${togglesHtml()}
+    `;
+
+    const btnNextCamp = document.getElementById('btnNextCamp');
+    if (btnNextCamp) btnNextCamp.onclick = () => launchGame(camp.newGame());
+    const btnAgain = document.getElementById('btnAgain');
+    if (btnAgain) btnAgain.onclick = startNewGame;
+    document.getElementById('btnResAch').onclick = renderAchievements;
+    document.getElementById('btnResRev').onclick = () => { setupState.mode = '錯題重練'; review.size ? startNewGame() : renderSetup('錯題重練'); };
+    document.getElementById('btnResCfg').onclick = () => renderSetup();
+    document.getElementById('btnResHome').onclick = renderHome;
+    bindToggles(mainPanel);
+    applyAnimClass();
+  }
+
+  // ---------- 成就與紀錄頁 ----------
+  function renderAchievements() {
+    stopRound();
+    nav.screen = 'achievements';
+    const rows = getHistory();
+    const unlocked = new Set(rows.flatMap(r => r.badges || []));
+    const cards = Object.keys(BADGES).map(b =>
+      `<div style="text-align:center">${BADGE_ART[b]}<br><b>${b}</b><br><small>${unlocked.has(b) ? '已解鎖' : BADGES[b]}</small></div>`
+    ).join('');
+    const log = rows.slice(-8).reverse().map(r =>
+      `<p>${esc(r.date)}　${esc(r.mode)}　${r.height} / ${r.goal} 岩點　${r.score} 分</p>`
+    ).join('');
+    const note = review.cards().map(c => esc(wordOf(c))).join('、');
+
+    mainPanel.innerHTML = `
+      <h2 style="margin-top:0">我的成就</h2>
+      <div class="aim-grid">${cards}</div>
+      <h3>最近的旅程</h3>
+      ${log || '<p>完成第一局後，就會留下紀錄。</p>'}
+      <h3>錯題本</h3>
+      <p>${note || '目前沒有錯詞。'}</p>
+      <div class="row" style="margin-top:12px">
+        <button class="ztk-btn" id="btnAchRev">錯題重練</button>
+        <button class="ztk-plain" id="btnExport">匯出紀錄</button>
+        <button class="ztk-plain" id="btnAchHome">回到首頁</button>
+      </div>
+    `;
+    document.getElementById('btnAchRev').onclick = () => { setupState.mode = '錯題重練'; review.size ? startNewGame() : renderSetup('錯題重練'); };
+    document.getElementById('btnExport').onclick = () => {
+      const blob = new Blob([JSON.stringify(getHistory(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'practice_record.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    document.getElementById('btnAchHome').onclick = renderHome;
+  }
+
+  // 啟動
+  renderHome();
+  autoLoadData();
+})();
+</script>
+</body>
+</html>
